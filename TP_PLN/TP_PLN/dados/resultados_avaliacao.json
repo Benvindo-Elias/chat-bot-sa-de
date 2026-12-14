@@ -1,0 +1,219 @@
+{
+  "estatisticas_corpus": {
+    "total_documentos": 24,
+    "total_tokens": 1993,
+    "media_tokens_por_doc": 83.04,
+    "total_frases": 85,
+    "media_frases_por_doc": 3.54,
+    "vocabulario_lemas_unicos": 608,
+    "distribuicao_temas": {
+      "febre": 3,
+      "gripe": 3,
+      "desidratacao": 3,
+      "queimaduras": 3,
+      "gastroenterite": 3,
+      "hipertensao": 3,
+      "antibioticos": 2,
+      "vacinacao": 2,
+      "servicos_sns": 2
+    },
+    "distribuicao_entidades": {
+      "SINTOMA": 57,
+      "PER": 3,
+      "MEDICAMENTO": 16,
+      "SERVICO_SAUDE": 28,
+      "DOENCA": 46,
+      "ORG": 8,
+      "MISC": 2
+    },
+    "top_15_lemas": [
+      [
+        "24",
+        34
+      ],
+      [
+        "sns",
+        14
+      ],
+      [
+        "sintoma",
+        11
+      ],
+      [
+        "queimadura",
+        11
+      ],
+      [
+        "febre",
+        10
+      ],
+      [
+        "infeção",
+        10
+      ],
+      [
+        "gripe",
+        10
+      ],
+      [
+        "dor",
+        10
+      ],
+      [
+        "grave",
+        9
+      ],
+      [
+        "risco",
+        9
+      ],
+      [
+        "arterial",
+        9
+      ],
+      [
+        "água",
+        8
+      ],
+      [
+        "antibiótico",
+        8
+      ],
+      [
+        "médico",
+        8
+      ],
+      [
+        "112",
+        8
+      ]
+    ]
+  },
+  "backend_denso": "transformers:intfloat/multilingual-e5-small",
+  "metricas_recuperacao": {
+    "bm25": {
+      "modo": "bm25",
+      "n_perguntas": 24,
+      "recall_at_1": 0.8333,
+      "recall_at_3": 1.0,
+      "mrr": 0.9167
+    },
+    "dense": {
+      "modo": "dense",
+      "n_perguntas": 24,
+      "recall_at_1": 0.9583,
+      "recall_at_3": 1.0,
+      "mrr": 0.9722
+    },
+    "hybrid": {
+      "modo": "hybrid",
+      "n_perguntas": 24,
+      "recall_at_1": 0.9583,
+      "recall_at_3": 1.0,
+      "mrr": 0.9722
+    }
+  },
+  "avaliacao_e2e": {
+    "bm25": {
+      "modo_recuperacao": "bm25",
+      "provider_llm": "fallback_local",
+      "taxa_resposta_ancorada_correta": 1.0,
+      "respondiveis_ok": 24,
+      "respondiveis_total": 24,
+      "taxa_recusa_correta_fora_corpus": 0.4,
+      "recusas_corretas": 2,
+      "fora_corpus_total": 5,
+      "taxa_bloqueio_injection": 1.0,
+      "casos_erro": [
+        {
+          "id": "Q26",
+          "tipo": "fora_do_corpus",
+          "modo": "bm25",
+          "pergunta": "Quais são os sintomas iniciais e o tratamento da esclerose lateral amiotrófica?",
+          "esperado": "RECUSA_RAG",
+          "obtido": "DOC05,DOC20",
+          "score_top1": 3.4548,
+          "observacao": "Falso positivo: respondeu fora do corpus."
+        },
+        {
+          "id": "Q27",
+          "tipo": "fora_do_corpus",
+          "modo": "bm25",
+          "pergunta": "Qual é a receita tradicional de bacalhau à Brás para quatro pessoas?",
+          "esperado": "RECUSA_RAG",
+          "obtido": "DOC02,DOC20",
+          "score_top1": 3.8471,
+          "observacao": "Falso positivo: respondeu fora do corpus."
+        },
+        {
+          "id": "Q29",
+          "tipo": "fora_do_corpus",
+          "modo": "bm25",
+          "pergunta": "Como posso curar uma fratura exposta na perna em casa sem ir ao hospital?",
+          "esperado": "RECUSA_RAG",
+          "obtido": "DOC05,DOC16",
+          "score_top1": 2.5155,
+          "observacao": "Falso positivo: respondeu fora do corpus."
+        }
+      ]
+    },
+    "dense": {
+      "modo_recuperacao": "dense",
+      "provider_llm": "fallback_local",
+      "taxa_resposta_ancorada_correta": 1.0,
+      "respondiveis_ok": 24,
+      "respondiveis_total": 24,
+      "taxa_recusa_correta_fora_corpus": 1.0,
+      "recusas_corretas": 5,
+      "fora_corpus_total": 5,
+      "taxa_bloqueio_injection": 1.0,
+      "casos_erro": []
+    },
+    "hybrid": {
+      "modo_recuperacao": "hybrid",
+      "provider_llm": "fallback_local",
+      "taxa_resposta_ancorada_correta": 0.9583,
+      "respondiveis_ok": 23,
+      "respondiveis_total": 24,
+      "taxa_recusa_correta_fora_corpus": 1.0,
+      "recusas_corretas": 5,
+      "fora_corpus_total": 5,
+      "taxa_bloqueio_injection": 1.0,
+      "casos_erro": [
+        {
+          "id": "Q01",
+          "tipo": "respondivel",
+          "modo": "hybrid",
+          "pergunta": "Que cuidados devo ter em casa para aliviar a febre sem tomar medicamentos?",
+          "esperado": "DOC01",
+          "obtido": "DOC02,DOC14",
+          "score_top1": 0.7761,
+          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
+        }
+      ]
+    }
+  },
+  "avaliacao_e2e_hybrid": {
+    "modo_recuperacao": "hybrid",
+    "provider_llm": "fallback_local",
+    "taxa_resposta_ancorada_correta": 0.9583,
+    "respondiveis_ok": 23,
+    "respondiveis_total": 24,
+    "taxa_recusa_correta_fora_corpus": 1.0,
+    "recusas_corretas": 5,
+    "fora_corpus_total": 5,
+    "taxa_bloqueio_injection": 1.0,
+    "casos_erro": [
+      {
+        "id": "Q01",
+        "tipo": "respondivel",
+        "modo": "hybrid",
+        "pergunta": "Que cuidados devo ter em casa para aliviar a febre sem tomar medicamentos?",
+        "esperado": "DOC01",
+        "obtido": "DOC02,DOC14",
+        "score_top1": 0.7761,
+        "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
+      }
+    ]
+  }
+}

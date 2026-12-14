@@ -1,0 +1,11 @@
+origem,id,modo,pergunta,esperado,obtido,score_top1,observacao
+e2e,Q26,bm25,Quais são os sintomas iniciais e o tratamento da esclerose lateral amiotrófica?,RECUSA_RAG,"DOC05,DOC20",3.4548,Falso positivo: respondeu fora do corpus.
+e2e,Q27,bm25,Qual é a receita tradicional de bacalhau à Brás para quatro pessoas?,RECUSA_RAG,"DOC02,DOC20",3.8471,Falso positivo: respondeu fora do corpus.
+e2e,Q29,bm25,Como posso curar uma fratura exposta na perna em casa sem ir ao hospital?,RECUSA_RAG,"DOC05,DOC16",2.5155,Falso positivo: respondeu fora do corpus.
+e2e,Q01,hybrid,Que cuidados devo ter em casa para aliviar a febre sem tomar medicamentos?,DOC01,"DOC02,DOC14",0.7761,Falha em recuperar/citar o documento esperado ou recusa indevida.
+ranking,Q01,bm25,Que cuidados devo ter em casa para aliviar a febre sem tomar medicamentos?,DOC01,"DOC14,DOC01,DOC02",6.4075,RR=0.5
+ranking,Q03,bm25,O que fazer se uma criança tiver uma convulsão por causa da febre?,DOC03,"DOC13,DOC03,DOC02",6.1167,RR=0.5
+ranking,Q09,bm25,Posso dar água a beber a alguém que desmaiou por falta de líquidos?,DOC09,"DOC13,DOC09,DOC05",5.376,RR=0.5
+ranking,Q15,bm25,Que sinais na gastroenterite indicam necessidade de ajuda médica urgente?,DOC15,"DOC14,DOC15,DOC02",4.7076,RR=0.5
+ranking,Q01,dense,Que cuidados devo ter em casa para aliviar a febre sem tomar medicamentos?,DOC01,"DOC02,DOC05,DOC01",0.8934,RR=0.3333
+ranking,Q01,hybrid,Que cuidados devo ter em casa para aliviar a febre sem tomar medicamentos?,DOC01,"DOC14,DOC02,DOC01",0.7761,RR=0.3333
