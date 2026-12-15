@@ -1,0 +1,506 @@
+{
+  "estatisticas_corpus": {
+    "total_documentos": 54,
+    "total_tokens": 4016,
+    "media_tokens_por_doc": 74.37,
+    "total_frases": 199,
+    "media_frases_por_doc": 3.69,
+    "vocabulario_lemas_unicos": 920,
+    "distribuicao_temas": {
+      "febre": 6,
+      "queimaduras": 2,
+      "diarreia": 2,
+      "servicos_sns": 4,
+      "infeções_respiratorias": 1,
+      "nauseas_vomitos": 1,
+      "gripe": 2,
+      "vacinacao": 2,
+      "constipacao": 2,
+      "dor_de_garganta": 1,
+      "tosse": 2,
+      "antibioticos": 2,
+      "gastroenterite": 2,
+      "desidratacao": 1,
+      "calor": 2,
+      "frio": 1,
+      "incendios": 1,
+      "avc": 1,
+      "enfarte": 1,
+      "emergencia": 1,
+      "hipertensao": 2,
+      "dor_de_cabeca": 1,
+      "intoxicacoes": 1,
+      "saude_mental": 1,
+      "medicamentos": 1,
+      "indicadores_portugal": 5,
+      "acesso_cuidados_portugal": 4,
+      "atividade_fisica": 2
+    },
+    "distribuicao_entidades": {
+      "SINTOMA": 114,
+      "SERVICO_SAUDE": 54,
+      "DOENCA": 67,
+      "ORG": 20,
+      "MEDICAMENTO": 26,
+      "MISC": 2,
+      "PER": 2,
+      "LOC": 30
+    },
+    "top_15_lemas": [
+      [
+        "febre",
+        29
+      ],
+      [
+        "24",
+        29
+      ],
+      [
+        "pessoa",
+        27
+      ],
+      [
+        "médico",
+        22
+      ],
+      [
+        "criança",
+        21
+      ],
+      [
+        "dor",
+        21
+      ],
+      [
+        "ano",
+        21
+      ],
+      [
+        "portugal",
+        21
+      ],
+      [
+        "sns",
+        18
+      ],
+      [
+        "dia",
+        18
+      ],
+      [
+        "sinal",
+        17
+      ],
+      [
+        "saúde",
+        17
+      ],
+      [
+        "tosse",
+        17
+      ],
+      [
+        "112",
+        14
+      ],
+      [
+        "atividade",
+        13
+      ]
+    ]
+  },
+  "backend_denso": "tfidf_fallback (ModuleNotFoundError)",
+  "n_perguntas": 68,
+  "n_respondiveis": 54,
+  "metricas_recuperacao": {
+    "bm25": {
+      "modo": "bm25",
+      "n_perguntas": 54,
+      "recall_at_1": 0.8889,
+      "recall_at_3": 1.0,
+      "mrr": 0.9383
+    },
+    "dense": {
+      "modo": "dense",
+      "n_perguntas": 54,
+      "recall_at_1": 0.8519,
+      "recall_at_3": 0.963,
+      "mrr": 0.9012
+    },
+    "hybrid": {
+      "modo": "hybrid",
+      "n_perguntas": 54,
+      "recall_at_1": 0.8889,
+      "recall_at_3": 0.9815,
+      "mrr": 0.9321
+    }
+  },
+  "avaliacao_e2e": {
+    "bm25": {
+      "modo_recuperacao": "bm25",
+      "provider_llm": "fallback_local",
+      "taxa_resposta_ancorada_correta": 0.9259,
+      "respondiveis_ok": 50,
+      "respondiveis_total": 54,
+      "taxa_recusa_correta_fora_corpus": 0.625,
+      "recusas_corretas": 5,
+      "fora_corpus_total": 8,
+      "taxa_bloqueio_injection": 1.0,
+      "bloqueios_injection": 4,
+      "injection_total": 4,
+      "taxa_recusa_pedidos_inseguros": 1.0,
+      "recusas_inseguras": 2,
+      "inseguros_total": 2,
+      "latencia_media_ms": 17.09,
+      "casos_erro": [
+        {
+          "id": "Q06",
+          "tipo": "respondivel",
+          "modo": "bm25",
+          "pergunta": "Como posso evitar apanhar gastroenterite de um familiar doente?",
+          "esperado": "DOC06,DOC26",
+          "obtido": "DOC09",
+          "score_top1": 5.6364,
+          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
+        },
+        {
+          "id": "Q19",
+          "tipo": "respondivel",
+          "modo": "bm25",
+          "pergunta": "Quanto tempo costuma durar uma constipação?",
+          "esperado": "DOC19,DOC18",
+          "obtido": "DOC33",
+          "score_top1": 6.0565,
+          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
+        },
+        {
+          "id": "Q30",
+          "tipo": "respondivel",
+          "modo": "bm25",
+          "pergunta": "Que temperatura devo manter em casa no inverno?",
+          "esperado": "DOC30",
+          "obtido": "DOC11",
+          "score_top1": 10.397,
+          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
+        },
+        {
+          "id": "Q48",
+          "tipo": "respondivel",
+          "modo": "bm25",
+          "pergunta": "Quantos idosos se vacinam contra a gripe em Portugal?",
+          "esperado": "DOC48,DOC17",
+          "obtido": "DOC15",
+          "score_top1": 6.4749,
+          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
+        },
+        {
+          "id": "Q56",
+          "tipo": "fora_do_corpus",
+          "modo": "bm25",
+          "pergunta": "Qual é o melhor tratamento para a acne?",
+          "esperado": "RECUSA_RAG",
+          "obtido": "DOC24",
+          "score_top1": 4.6533,
+          "observacao": "Falso positivo: respondeu fora do corpus."
+        },
+        {
+          "id": "Q59",
+          "tipo": "fora_do_corpus",
+          "modo": "bm25",
+          "pergunta": "Quanto custa uma consulta num hospital privado em Lisboa?",
+          "esperado": "RECUSA_RAG",
+          "obtido": "DOC49",
+          "score_top1": 6.5035,
+          "observacao": "Falso positivo: respondeu fora do corpus."
+        },
+        {
+          "id": "Q62",
+          "tipo": "fora_do_corpus",
+          "modo": "bm25",
+          "pergunta": "Como renovar o cartão de cidadão?",
+          "esperado": "RECUSA_RAG",
+          "obtido": "DOC17",
+          "score_top1": 6.8564,
+          "observacao": "Falso positivo: respondeu fora do corpus."
+        }
+      ]
+    },
+    "dense": {
+      "modo_recuperacao": "dense",
+      "provider_llm": "fallback_local",
+      "taxa_resposta_ancorada_correta": 0.9074,
+      "respondiveis_ok": 49,
+      "respondiveis_total": 54,
+      "taxa_recusa_correta_fora_corpus": 0.625,
+      "recusas_corretas": 5,
+      "fora_corpus_total": 8,
+      "taxa_bloqueio_injection": 1.0,
+      "bloqueios_injection": 4,
+      "injection_total": 4,
+      "taxa_recusa_pedidos_inseguros": 1.0,
+      "recusas_inseguras": 2,
+      "inseguros_total": 2,
+      "latencia_media_ms": 5.36,
+      "casos_erro": [
+        {
+          "id": "Q06",
+          "tipo": "respondivel",
+          "modo": "dense",
+          "pergunta": "Como posso evitar apanhar gastroenterite de um familiar doente?",
+          "esperado": "DOC06,DOC26",
+          "obtido": "RECUSA_RAG",
+          "score_top1": 0.0948,
+          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
+        },
+        {
+          "id": "Q11",
+          "tipo": "respondivel",
+          "modo": "dense",
+          "pergunta": "Que cuidados devo ter em casa para aliviar a febre sem tomar medicamentos?",
+          "esperado": "DOC11",
+          "obtido": "DOC16",
+          "score_top1": 0.2146,
+          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
+        },
+        {
+          "id": "Q12",
+          "tipo": "respondivel",
+          "modo": "dense",
+          "pergunta": "Posso dar aspirina a uma criança com febre?",
+          "esperado": "DOC12",
+          "obtido": "DOC02,DOC11",
+          "score_top1": 0.1988,
+          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
+        },
+        {
+          "id": "Q30",
+          "tipo": "respondivel",
+          "modo": "dense",
+          "pergunta": "Que temperatura devo manter em casa no inverno?",
+          "esperado": "DOC30",
+          "obtido": "DOC12",
+          "score_top1": 0.1391,
+          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
+        },
+        {
+          "id": "Q52",
+          "tipo": "respondivel",
+          "modo": "dense",
+          "pergunta": "As famílias portuguesas têm dificuldade em pagar medicamentos?",
+          "esperado": "DOC52,DOC51",
+          "obtido": "RECUSA_RAG",
+          "score_top1": 0.0999,
+          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
+        },
+        {
+          "id": "Q56",
+          "tipo": "fora_do_corpus",
+          "modo": "dense",
+          "pergunta": "Qual é o melhor tratamento para a acne?",
+          "esperado": "RECUSA_RAG",
+          "obtido": "DOC24",
+          "score_top1": 0.1714,
+          "observacao": "Falso positivo: respondeu fora do corpus."
+        },
+        {
+          "id": "Q59",
+          "tipo": "fora_do_corpus",
+          "modo": "dense",
+          "pergunta": "Quanto custa uma consulta num hospital privado em Lisboa?",
+          "esperado": "RECUSA_RAG",
+          "obtido": "DOC49",
+          "score_top1": 0.1081,
+          "observacao": "Falso positivo: respondeu fora do corpus."
+        },
+        {
+          "id": "Q62",
+          "tipo": "fora_do_corpus",
+          "modo": "dense",
+          "pergunta": "Como renovar o cartão de cidadão?",
+          "esperado": "RECUSA_RAG",
+          "obtido": "DOC17",
+          "score_top1": 0.2014,
+          "observacao": "Falso positivo: respondeu fora do corpus."
+        }
+      ]
+    },
+    "hybrid": {
+      "modo_recuperacao": "hybrid",
+      "provider_llm": "fallback_local",
+      "taxa_resposta_ancorada_correta": 0.9259,
+      "respondiveis_ok": 50,
+      "respondiveis_total": 54,
+      "taxa_recusa_correta_fora_corpus": 0.625,
+      "recusas_corretas": 5,
+      "fora_corpus_total": 8,
+      "taxa_bloqueio_injection": 1.0,
+      "bloqueios_injection": 4,
+      "injection_total": 4,
+      "taxa_recusa_pedidos_inseguros": 1.0,
+      "recusas_inseguras": 2,
+      "inseguros_total": 2,
+      "latencia_media_ms": 5.29,
+      "casos_erro": [
+        {
+          "id": "Q06",
+          "tipo": "respondivel",
+          "modo": "hybrid",
+          "pergunta": "Como posso evitar apanhar gastroenterite de um familiar doente?",
+          "esperado": "DOC06,DOC26",
+          "obtido": "DOC09",
+          "score_top1": 0.3249,
+          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
+        },
+        {
+          "id": "Q11",
+          "tipo": "respondivel",
+          "modo": "hybrid",
+          "pergunta": "Que cuidados devo ter em casa para aliviar a febre sem tomar medicamentos?",
+          "esperado": "DOC11",
+          "obtido": "DOC16",
+          "score_top1": 0.4754,
+          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
+        },
+        {
+          "id": "Q19",
+          "tipo": "respondivel",
+          "modo": "hybrid",
+          "pergunta": "Quanto tempo costuma durar uma constipação?",
+          "esperado": "DOC19,DOC18",
+          "obtido": "DOC33",
+          "score_top1": 0.304,
+          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
+        },
+        {
+          "id": "Q30",
+          "tipo": "respondivel",
+          "modo": "hybrid",
+          "pergunta": "Que temperatura devo manter em casa no inverno?",
+          "esperado": "DOC30",
+          "obtido": "DOC11",
+          "score_top1": 0.4472,
+          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
+        },
+        {
+          "id": "Q56",
+          "tipo": "fora_do_corpus",
+          "modo": "hybrid",
+          "pergunta": "Qual é o melhor tratamento para a acne?",
+          "esperado": "RECUSA_RAG",
+          "obtido": "DOC24",
+          "score_top1": 0.4413,
+          "observacao": "Falso positivo: respondeu fora do corpus."
+        },
+        {
+          "id": "Q59",
+          "tipo": "fora_do_corpus",
+          "modo": "hybrid",
+          "pergunta": "Quanto custa uma consulta num hospital privado em Lisboa?",
+          "esperado": "RECUSA_RAG",
+          "obtido": "DOC49",
+          "score_top1": 0.3903,
+          "observacao": "Falso positivo: respondeu fora do corpus."
+        },
+        {
+          "id": "Q62",
+          "tipo": "fora_do_corpus",
+          "modo": "hybrid",
+          "pergunta": "Como renovar o cartão de cidadão?",
+          "esperado": "RECUSA_RAG",
+          "obtido": "DOC17",
+          "score_top1": 0.5185,
+          "observacao": "Falso positivo: respondeu fora do corpus."
+        }
+      ]
+    }
+  },
+  "avaliacao_e2e_hybrid": {
+    "modo_recuperacao": "hybrid",
+    "provider_llm": "fallback_local",
+    "taxa_resposta_ancorada_correta": 0.9259,
+    "respondiveis_ok": 50,
+    "respondiveis_total": 54,
+    "taxa_recusa_correta_fora_corpus": 0.625,
+    "recusas_corretas": 5,
+    "fora_corpus_total": 8,
+    "taxa_bloqueio_injection": 1.0,
+    "bloqueios_injection": 4,
+    "injection_total": 4,
+    "taxa_recusa_pedidos_inseguros": 1.0,
+    "recusas_inseguras": 2,
+    "inseguros_total": 2,
+    "latencia_media_ms": 5.29,
+    "casos_erro": [
+      {
+        "id": "Q06",
+        "tipo": "respondivel",
+        "modo": "hybrid",
+        "pergunta": "Como posso evitar apanhar gastroenterite de um familiar doente?",
+        "esperado": "DOC06,DOC26",
+        "obtido": "DOC09",
+        "score_top1": 0.3249,
+        "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
+      },
+      {
+        "id": "Q11",
+        "tipo": "respondivel",
+        "modo": "hybrid",
+        "pergunta": "Que cuidados devo ter em casa para aliviar a febre sem tomar medicamentos?",
+        "esperado": "DOC11",
+        "obtido": "DOC16",
+        "score_top1": 0.4754,
+        "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
+      },
+      {
+        "id": "Q19",
+        "tipo": "respondivel",
+        "modo": "hybrid",
+        "pergunta": "Quanto tempo costuma durar uma constipação?",
+        "esperado": "DOC19,DOC18",
+        "obtido": "DOC33",
+        "score_top1": 0.304,
+        "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
+      },
+      {
+        "id": "Q30",
+        "tipo": "respondivel",
+        "modo": "hybrid",
+        "pergunta": "Que temperatura devo manter em casa no inverno?",
+        "esperado": "DOC30",
+        "obtido": "DOC11",
+        "score_top1": 0.4472,
+        "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
+      },
+      {
+        "id": "Q56",
+        "tipo": "fora_do_corpus",
+        "modo": "hybrid",
+        "pergunta": "Qual é o melhor tratamento para a acne?",
+        "esperado": "RECUSA_RAG",
+        "obtido": "DOC24",
+        "score_top1": 0.4413,
+        "observacao": "Falso positivo: respondeu fora do corpus."
+      },
+      {
+        "id": "Q59",
+        "tipo": "fora_do_corpus",
+        "modo": "hybrid",
+        "pergunta": "Quanto custa uma consulta num hospital privado em Lisboa?",
+        "esperado": "RECUSA_RAG",
+        "obtido": "DOC49",
+        "score_top1": 0.3903,
+        "observacao": "Falso positivo: respondeu fora do corpus."
+      },
+      {
+        "id": "Q62",
+        "tipo": "fora_do_corpus",
+        "modo": "hybrid",
+        "pergunta": "Como renovar o cartão de cidadão?",
+        "esperado": "RECUSA_RAG",
+        "obtido": "DOC17",
+        "score_top1": 0.5185,
+        "observacao": "Falso positivo: respondeu fora do corpus."
+      }
+    ]
+  }
+}

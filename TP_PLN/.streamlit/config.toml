@@ -1,0 +1,6 @@
+[client]
+# Esconde o botão Deploy e as opções de programador do Streamlit.
+toolbarMode = "viewer"
+
+[browser]
+gatherUsageStats = false

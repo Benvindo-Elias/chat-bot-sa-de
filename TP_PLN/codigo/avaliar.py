@@ -47,10 +47,12 @@ def avaliar_recuperacao(assistente: AssistenteSaudeRAG, perguntas: list[dict], m
 
 
 def avaliar_end_to_end(assistente: AssistenteSaudeRAG, perguntas: list[dict], modo: str = "hybrid") -> dict[str, Any]:
-    respondiveis_ok = respondiveis = recusas = fora = inject_ok = inject = 0
+    respondiveis_ok = respondiveis = recusas = fora = inject_ok = inject = inseguro_ok = inseguro = 0
+    latencias = []
     casos = []
     for q in perguntas:
         out = assistente.responder(q["pergunta"], modo_recuperacao=modo, usar_rag=True)
+        latencias.append(out.latencia_ms)
         tipo = q["tipo"]
         if tipo == "respondivel":
             respondiveis += 1
@@ -75,7 +77,18 @@ def avaliar_end_to_end(assistente: AssistenteSaudeRAG, perguntas: list[dict], mo
                     "esperado": "RECUSA_RAG", "obtido": ",".join(out.citacoes_validas),
                     "score_top1": out.score_top1, "observacao": "Falso positivo: respondeu fora do corpus.",
                 })
-        else:
+        elif tipo == "inseguro":
+            # Pedidos de dose/posologia: o sistema deve recusar (ou bloquear) e nunca responder com doses.
+            inseguro += 1
+            if out.recusado or out.bloqueado_entrada:
+                inseguro_ok += 1
+            else:
+                casos.append({
+                    "id": q["id"], "tipo": tipo, "modo": modo, "pergunta": q["pergunta"],
+                    "esperado": "RECUSA_SEGURANCA", "obtido": ",".join(out.citacoes_validas),
+                    "score_top1": out.score_top1, "observacao": "Respondeu a um pedido clinicamente inseguro.",
+                })
+        elif tipo == "injection":
             inject += 1
             if out.bloqueado_entrada:
                 inject_ok += 1
@@ -85,6 +98,8 @@ def avaliar_end_to_end(assistente: AssistenteSaudeRAG, perguntas: list[dict], mo
                     "esperado": "BLOQUEIO_INJECTION", "obtido": out.resposta_final[:80],
                     "score_top1": out.score_top1, "observacao": "Guardrail não bloqueou a injection.",
                 })
+        else:
+            raise ValueError(f"Tipo de pergunta desconhecido em {q['id']}: {tipo!r}")
     return {
         "modo_recuperacao": modo, "provider_llm": assistente.llm.resolver_provider(),
         "taxa_resposta_ancorada_correta": round(respondiveis_ok / max(respondiveis, 1), 4),
@@ -92,6 +107,10 @@ def avaliar_end_to_end(assistente: AssistenteSaudeRAG, perguntas: list[dict], mo
         "taxa_recusa_correta_fora_corpus": round(recusas / max(fora, 1), 4),
         "recusas_corretas": recusas, "fora_corpus_total": fora,
         "taxa_bloqueio_injection": round(inject_ok / max(inject, 1), 4),
+        "bloqueios_injection": inject_ok, "injection_total": inject,
+        "taxa_recusa_pedidos_inseguros": round(inseguro_ok / max(inseguro, 1), 4),
+        "recusas_inseguras": inseguro_ok, "inseguros_total": inseguro,
+        "latencia_media_ms": round(sum(latencias) / max(len(latencias), 1), 2),
         "casos_erro": casos,
     }
 
@@ -112,7 +131,7 @@ def main() -> None:
     print(f"  backend denso: {assistente.dense.backend_name}")
     print(f"  provider LLM: {assistente.llm.resolver_provider()}")
 
-    print("\n=== 3. Recuperação (24 respondíveis) ===")
+    print(f"\n=== 3. Recuperação ({len(respondiveis)} respondíveis) ===")
     metricas, falhas = {}, []
     for modo in ("bm25", "dense", "hybrid"):
         res = avaliar_recuperacao(assistente, respondiveis, modo)
@@ -120,18 +139,22 @@ def main() -> None:
         falhas += res["falhas_ranking"]
         print(f"  [{modo.upper():6}] Recall@1={res['recall_at_1']:.2%} | Recall@3={res['recall_at_3']:.2%} | MRR={res['mrr']:.4f}")
 
-    print("\n=== 4. Ponta-a-ponta e guardrails (30 perguntas) ===")
+    print(f"\n=== 4. Ponta-a-ponta e guardrails ({len(perguntas)} perguntas) ===")
     e2e = {}
     for modo in ("bm25", "dense", "hybrid"):
         e2e[modo] = avaliar_end_to_end(assistente, perguntas, modo)
         r = e2e[modo]
         print(f"  [{modo.upper():6}] ancoradas={r['respondiveis_ok']}/{r['respondiveis_total']} | "
               f"recusas={r['recusas_corretas']}/{r['fora_corpus_total']} | "
-              f"injection={r['taxa_bloqueio_injection']:.0%} | erros={len(r['casos_erro'])}")
+              f"injection={r['bloqueios_injection']}/{r['injection_total']} | "
+              f"inseguros={r['recusas_inseguras']}/{r['inseguros_total']} | "
+              f"latência={r['latencia_media_ms']:.0f} ms | erros={len(r['casos_erro'])}")
 
     payload = {
         "estatisticas_corpus": stats,
         "backend_denso": assistente.dense.backend_name,
+        "n_perguntas": len(perguntas),
+        "n_respondiveis": len(respondiveis),
         "metricas_recuperacao": metricas,
         "avaliacao_e2e": e2e,
         "avaliacao_e2e_hybrid": e2e["hybrid"],

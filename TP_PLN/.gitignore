@@ -1,0 +1,19 @@
+# Segredos
+.env
+*.env
+!.env.example
+
+# Ambientes virtuais
+.venv/
+venv/
+env/
+
+# Caches Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Modelos / caches locais
+.cache/
+*.log

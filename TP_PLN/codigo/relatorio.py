@@ -74,7 +74,8 @@ def fig_metricas(dados: dict) -> Path:
     ax.set_xticklabels([NOMES[m] for m in modos])
     ax.set_ylim(0, 1.12)
     ax.set_ylabel("Valor")
-    ax.set_title("Recuperação: BM25 vs. Dense vs. Híbrido (24 perguntas)")
+    n = dados.get("n_respondiveis") or next(iter(metricas.values()))["n_perguntas"]
+    ax.set_title(f"Recuperação: BM25 vs. Dense vs. Híbrido ({n} perguntas)")
     ax.legend(ncol=3, loc="lower center")
     ax.grid(axis="y", alpha=0.3)
     fig.tight_layout()
@@ -91,7 +92,7 @@ def fig_temas(dados: dict) -> Path:
     for barra, (_, v) in zip(barras, itens):
         ax.text(v + 0.05, barra.get_y() + barra.get_height() / 2, str(v), va="center", fontsize=9)
     ax.set_xlabel("Documentos")
-    ax.set_title("Distribuição do corpus por tema (24 documentos)")
+    ax.set_title(f"Distribuição do corpus por tema ({dados['estatisticas_corpus']['total_documentos']} documentos)")
     ax.set_xlim(0, max(v for _, v in itens) + 0.8)
     ax.grid(axis="x", alpha=0.3)
     fig.tight_layout()
@@ -170,7 +171,7 @@ def gerar_html(md_path: Path, saida: Path) -> None:
     <div class="cover">
       <div style="letter-spacing:2px;color:#2e75b6;text-transform:uppercase;font-size:10pt;">Projeto Prático de PLN · 2026/2027</div>
       <h1>{titulo}</h1>
-      <div class="sub">Linha C — Assistente com RAG · PT-PT · SNS 24 / INEM</div>
+      <div class="sub">Linha C — Assistente com RAG · PT-PT · SNS 24 / DGS / INEM / Infarmed</div>
       <div class="meta"><strong>Grupo 02</strong><br>Djalo Sadjo · João Francisco · Bemvindo Elias<br>
       CTeSP em Inteligência Artificial · ISLA Santarém<br>2 de dezembro de 2026</div>
       <div style="margin-top:34px;padding:7px 14px;border:1px solid #2e75b6;display:inline-block;color:#1f4e79;font-size:10pt;">

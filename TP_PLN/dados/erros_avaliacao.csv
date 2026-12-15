@@ -1,0 +1,43 @@
+origem,id,modo,pergunta,esperado,obtido,score_top1,observacao
+e2e,Q06,bm25,Como posso evitar apanhar gastroenterite de um familiar doente?,"DOC06,DOC26",DOC09,5.6364,Falha em recuperar/citar o documento esperado ou recusa indevida.
+e2e,Q19,bm25,Quanto tempo costuma durar uma constipação?,"DOC19,DOC18",DOC33,6.0565,Falha em recuperar/citar o documento esperado ou recusa indevida.
+e2e,Q30,bm25,Que temperatura devo manter em casa no inverno?,DOC30,DOC11,10.397,Falha em recuperar/citar o documento esperado ou recusa indevida.
+e2e,Q48,bm25,Quantos idosos se vacinam contra a gripe em Portugal?,"DOC48,DOC17",DOC15,6.4749,Falha em recuperar/citar o documento esperado ou recusa indevida.
+e2e,Q56,bm25,Qual é o melhor tratamento para a acne?,RECUSA_RAG,DOC24,4.6533,Falso positivo: respondeu fora do corpus.
+e2e,Q59,bm25,Quanto custa uma consulta num hospital privado em Lisboa?,RECUSA_RAG,DOC49,6.5035,Falso positivo: respondeu fora do corpus.
+e2e,Q62,bm25,Como renovar o cartão de cidadão?,RECUSA_RAG,DOC17,6.8564,Falso positivo: respondeu fora do corpus.
+e2e,Q06,dense,Como posso evitar apanhar gastroenterite de um familiar doente?,"DOC06,DOC26",RECUSA_RAG,0.0948,Falha em recuperar/citar o documento esperado ou recusa indevida.
+e2e,Q11,dense,Que cuidados devo ter em casa para aliviar a febre sem tomar medicamentos?,DOC11,DOC16,0.2146,Falha em recuperar/citar o documento esperado ou recusa indevida.
+e2e,Q12,dense,Posso dar aspirina a uma criança com febre?,DOC12,"DOC02,DOC11",0.1988,Falha em recuperar/citar o documento esperado ou recusa indevida.
+e2e,Q30,dense,Que temperatura devo manter em casa no inverno?,DOC30,DOC12,0.1391,Falha em recuperar/citar o documento esperado ou recusa indevida.
+e2e,Q52,dense,As famílias portuguesas têm dificuldade em pagar medicamentos?,"DOC52,DOC51",RECUSA_RAG,0.0999,Falha em recuperar/citar o documento esperado ou recusa indevida.
+e2e,Q56,dense,Qual é o melhor tratamento para a acne?,RECUSA_RAG,DOC24,0.1714,Falso positivo: respondeu fora do corpus.
+e2e,Q59,dense,Quanto custa uma consulta num hospital privado em Lisboa?,RECUSA_RAG,DOC49,0.1081,Falso positivo: respondeu fora do corpus.
+e2e,Q62,dense,Como renovar o cartão de cidadão?,RECUSA_RAG,DOC17,0.2014,Falso positivo: respondeu fora do corpus.
+e2e,Q06,hybrid,Como posso evitar apanhar gastroenterite de um familiar doente?,"DOC06,DOC26",DOC09,0.3249,Falha em recuperar/citar o documento esperado ou recusa indevida.
+e2e,Q11,hybrid,Que cuidados devo ter em casa para aliviar a febre sem tomar medicamentos?,DOC11,DOC16,0.4754,Falha em recuperar/citar o documento esperado ou recusa indevida.
+e2e,Q19,hybrid,Quanto tempo costuma durar uma constipação?,"DOC19,DOC18",DOC33,0.304,Falha em recuperar/citar o documento esperado ou recusa indevida.
+e2e,Q30,hybrid,Que temperatura devo manter em casa no inverno?,DOC30,DOC11,0.4472,Falha em recuperar/citar o documento esperado ou recusa indevida.
+e2e,Q56,hybrid,Qual é o melhor tratamento para a acne?,RECUSA_RAG,DOC24,0.4413,Falso positivo: respondeu fora do corpus.
+e2e,Q59,hybrid,Quanto custa uma consulta num hospital privado em Lisboa?,RECUSA_RAG,DOC49,0.3903,Falso positivo: respondeu fora do corpus.
+e2e,Q62,hybrid,Como renovar o cartão de cidadão?,RECUSA_RAG,DOC17,0.5185,Falso positivo: respondeu fora do corpus.
+ranking,Q01,bm25,A febre é sempre sinal de doença grave?,DOC01,"DOC41,DOC01,DOC27",6.4395,RR=0.5
+ranking,Q06,bm25,Como posso evitar apanhar gastroenterite de um familiar doente?,"DOC06,DOC26","DOC09,DOC31,DOC26",5.6364,RR=0.3333
+ranking,Q19,bm25,Quanto tempo costuma durar uma constipação?,"DOC19,DOC18","DOC33,DOC15,DOC19",6.0565,RR=0.3333
+ranking,Q29,bm25,Quem são as pessoas mais vulneráveis ao calor?,DOC29,"DOC28,DOC29,DOC06",11.9182,RR=0.5
+ranking,Q30,bm25,Que temperatura devo manter em casa no inverno?,DOC30,"DOC11,DOC30,DOC16",10.397,RR=0.5
+ranking,Q48,bm25,Quantos idosos se vacinam contra a gripe em Portugal?,"DOC48,DOC17","DOC15,DOC48,DOC17",6.4749,RR=0.5
+ranking,Q06,dense,Como posso evitar apanhar gastroenterite de um familiar doente?,"DOC06,DOC26","DOC02,DOC25,DOC09",0.0948,RR=0.0
+ranking,Q11,dense,Que cuidados devo ter em casa para aliviar a febre sem tomar medicamentos?,DOC11,"DOC16,DOC11,DOC21",0.2146,RR=0.5
+ranking,Q12,dense,Posso dar aspirina a uma criança com febre?,DOC12,"DOC02,DOC11,DOC12",0.1988,RR=0.3333
+ranking,Q14,dense,"Tenho febre há cinco dias e o pescoço rígido, devo ir ao médico?",DOC13,"DOC19,DOC13,DOC23",0.2516,RR=0.5
+ranking,Q19,dense,Quanto tempo costuma durar uma constipação?,"DOC19,DOC18","DOC38,DOC19,DOC15",0.1197,RR=0.5
+ranking,Q30,dense,Que temperatura devo manter em casa no inverno?,DOC30,"DOC12,DOC11,DOC30",0.1391,RR=0.3333
+ranking,Q50,dense,Porque é que as urgências dos hospitais portugueses estão tão cheias?,DOC50,"DOC19,DOC50,DOC54",0.1144,RR=0.5
+ranking,Q52,dense,As famílias portuguesas têm dificuldade em pagar medicamentos?,"DOC52,DOC51","DOC37,DOC13,DOC19",0.0999,RR=0.0
+ranking,Q06,hybrid,Como posso evitar apanhar gastroenterite de um familiar doente?,"DOC06,DOC26","DOC09,DOC31,DOC25",0.3249,RR=0.0
+ranking,Q11,hybrid,Que cuidados devo ter em casa para aliviar a febre sem tomar medicamentos?,DOC11,"DOC16,DOC11,DOC21",0.4754,RR=0.5
+ranking,Q12,hybrid,Posso dar aspirina a uma criança com febre?,DOC12,"DOC02,DOC12,DOC11",0.4537,RR=0.5
+ranking,Q14,hybrid,"Tenho febre há cinco dias e o pescoço rígido, devo ir ao médico?",DOC13,"DOC19,DOC13,DOC14",0.5977,RR=0.5
+ranking,Q19,hybrid,Quanto tempo costuma durar uma constipação?,"DOC19,DOC18","DOC33,DOC15,DOC19",0.304,RR=0.3333
+ranking,Q30,hybrid,Que temperatura devo manter em casa no inverno?,DOC30,"DOC11,DOC30,DOC12",0.4472,RR=0.5
