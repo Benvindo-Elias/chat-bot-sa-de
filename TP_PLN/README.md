@@ -99,5 +99,3 @@ calibrados no próprio conjunto de teste, por isso estes valores são otimistas.
 - **Fallback local:** cita sempre o documento mais bem classificado, só junta uma segunda frase quando ela tem a ver com a pergunta e já não estraga siglas ("SNS 24" → "sNS 24").
 - **Avaliação, app, relatório e notebook:** contagens calculadas a partir dos dados, novo tipo de pergunta `inseguro`,
   latência média, links para a fonte oficial na app, notebook com o import e os caminhos corrigidos.
-
-<!-- Linha de teste do envio a partir do VS Code; pode ser revertida. -->
