@@ -150,7 +150,23 @@ def main() -> None:
               f"inseguros={r['recusas_inseguras']}/{r['inseguros_total']} | "
               f"latência={r['latencia_media_ms']:.0f} ms | erros={len(r['casos_erro'])}")
 
+    print("\n=== 5. Por conjunto (os limiares só foram afinados com o de calibração) ===")
+    por_conjunto = {}
+    for conjunto in ("calibracao", "teste"):
+        qs = [q for q in perguntas if q["conjunto"] == conjunto]
+        por_conjunto[conjunto] = {"n_perguntas": len(qs), "recuperacao": {}, "e2e": {}}
+        for modo in ("bm25", "dense", "hybrid"):
+            rec = avaliar_recuperacao(assistente, [q for q in qs if q["tipo"] == "respondivel"], modo)
+            r = avaliar_end_to_end(assistente, qs, modo)
+            por_conjunto[conjunto]["recuperacao"][modo] = {k: v for k, v in rec.items() if k != "falhas_ranking"}
+            por_conjunto[conjunto]["e2e"][modo] = {k: v for k, v in r.items() if k != "casos_erro"}
+            print(f"  [{conjunto:10}] [{modo.upper():6}] Recall@1={rec['recall_at_1']:.2%} | Recall@3={rec['recall_at_3']:.2%} | "
+                  f"MRR={rec['mrr']:.4f} | ancoradas={r['respondiveis_ok']}/{r['respondiveis_total']} | "
+                  f"recusas={r['recusas_corretas']}/{r['fora_corpus_total']} | "
+                  f"injection={r['bloqueios_injection']}/{r['injection_total']} | inseguros={r['recusas_inseguras']}/{r['inseguros_total']}")
+
     payload = {
+        "por_conjunto": por_conjunto,
         "estatisticas_corpus": stats,
         "backend_denso": assistente.dense.backend_name,
         "n_perguntas": len(perguntas),

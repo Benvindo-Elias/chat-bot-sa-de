@@ -87,7 +87,7 @@ def fig_metricas(dados: dict) -> Path:
 
 def fig_temas(dados: dict) -> Path:
     itens = sorted(dados["estatisticas_corpus"]["distribuicao_temas"].items(), key=lambda kv: kv[1])
-    fig, ax = plt.subplots(figsize=(8.5, 4.6))
+    fig, ax = plt.subplots(figsize=(8.5, max(4.6, 0.21 * len(itens))))
     barras = ax.barh([k for k, _ in itens], [v for _, v in itens], color="#55A868")
     for barra, (_, v) in zip(barras, itens):
         ax.text(v + 0.05, barra.get_y() + barra.get_height() / 2, str(v), va="center", fontsize=9)
@@ -106,6 +106,10 @@ def fig_erros() -> Path:
     with settings.errors_csv_path.open(encoding="utf-8", newline="") as f:
         linhas = [l for l in csv.DictReader(f) if l["origem"] == "ranking"]
     linhas.sort(key=lambda l: float(l["observacao"].split("=")[-1]))
+    if not linhas:  # sem erros de ranking não há nada a desenhar
+        return FIGURAS / "fig_erros_ranking.png"
+    # Com 240 perguntas a lista completa não cabe: mostram-se os erros do motor usado na aplicação.
+    linhas = [l for l in linhas if l["modo"] == "hybrid"] or linhas[:20]
     etiquetas = [f"{l['id']} · {l['modo'].upper()}" for l in linhas]
     vals = [float(l["observacao"].split("=")[-1]) for l in linhas]
     fig, ax = plt.subplots(figsize=(8.5, 4.6))
@@ -114,7 +118,7 @@ def fig_erros() -> Path:
         ax.text(v + 0.015, barra.get_y() + barra.get_height() / 2, f"{v:.2f}", va="center", fontsize=9)
     ax.set_xlim(0, 1.05)
     ax.set_xlabel("Reciprocal Rank (RR) — 1,0 = documento certo em 1.º")
-    ax.set_title("Casos de erro de ranking")
+    ax.set_title("Casos de erro de ranking (motor híbrido)")
     ax.axvline(1.0, color="#C44E52", linestyle="--")
     ax.grid(axis="x", alpha=0.3)
     fig.tight_layout()

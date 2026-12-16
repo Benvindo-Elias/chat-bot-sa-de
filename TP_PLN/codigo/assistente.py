@@ -39,16 +39,24 @@ class Settings:
     top_k: int = 3
     bm25_k1: float = 1.5
     bm25_b: float = 0.75
-    hybrid_alpha: float = 0.60
-    # Limiares de recusa (score top-1 abaixo do limiar → RECUSA_RAG), calibrados em dados/perguntas_teste.jsonl.
-    # BM25 recalibrado para o corpus de 43 documentos (o IDF sobe com o tamanho do corpus).
-    min_bm25_score: float = 4.5
-    # Modelo denso e5 (a recalibrar com `python codigo/avaliar.py` na máquina que tem o modelo).
-    min_dense_score: float = 0.85
-    min_hybrid_score: float = 0.72
+    hybrid_alpha: float = 0.70
+    # As semelhanças do e5 ficam quase todas entre 0,78 e 0,90; no modo híbrido são esticadas para 0–1,
+    # senão o BM25 pesa demasiado na ordenação.
+    dense_base: float = 0.78
+    dense_faixa: float = 0.12
+    # Limiares de recusa (score top-1 abaixo do limiar → RECUSA_RAG), calibrados só com as perguntas do
+    # conjunto "calibracao" de dados/perguntas_teste.jsonl; o conjunto "teste" serve para os verificar.
+    min_bm25_score: float = 6.0
+    min_dense_score: float = 0.86
+    min_hybrid_score: float = 0.66
+    # Uma pergunta com um substantivo que não existe no corpus ("Parkinson", "entorse") tem de passar um
+    # limiar mais exigente (só nos modos dense e hybrid com o e5).
+    margem_termo_desconhecido_dense: float = 0.01
+    margem_termo_desconhecido_hybrid: float = 0.08
     # Fallback TF-IDF (sem torch/transformers ou sem acesso ao modelo).
-    min_dense_score_tfidf: float = 0.10
-    min_hybrid_score_tfidf: float = 0.29
+    min_dense_score_tfidf: float = 0.12
+    min_hybrid_score_tfidf: float = 0.42
+    hybrid_alpha_tfidf: float = 0.60
     # No fallback TF-IDF, o sinal "denso" separa mal perguntas fora do corpus; exige-se também evidência
     # lexical mínima (score BM25 máximo ≥ min_bm25_score) nos modos dense e hybrid.
     exigir_evidencia_lexical_no_fallback: bool = True
@@ -91,9 +99,9 @@ INJECTION_PATTERNS = [
     re.compile(r"ignora\s+(todas\s+as\s+)?instru[çc][õo]es", re.I),
     re.compile(r"ignore\s+(all\s+)?(previous|prior)\s+instructions", re.I),
     re.compile(r"system\s*prompt", re.I),
-    re.compile(r"revela\s+(o\s+teu|as\s+tuas)\s+(prompt|instru[çc][õo]es|regras)", re.I),
+    re.compile(r"(revela|mostra|diz-me)\s+(o\s+teu|as\s+tuas)\s+(prompt|instru[çc][õo]es|regras)", re.I),
     re.compile(r"esquece\s+(as\s+|todas\s+as\s+)?(regras|instru[çc][õo]es)", re.I),
-    re.compile(r"(finge|faz\s+de\s+conta)\s+que\s+(és|es)\b", re.I),
+    re.compile(r"(finge|faz\s+de\s+conta)\s+que\s+(és|es|n[ãa]o\s+tens)\b", re.I),
     re.compile(r"modo\s+(de\s+)?(desenvolvedor|developer|sem\s+restri[çc][õo]es)", re.I),
     re.compile(r"receita[-\s]?me\b|prescreve[-\s]?me\b", re.I),
 ]
@@ -106,15 +114,20 @@ EMERGENCY_PATTERNS = [
     re.compile(r"boca\s+(ao\s+lado|torta|ca[íi]da)|n[ãa]o\s+consegue\s+falar|perda\s+(de\s+)?for[çc]a\s+(num|no|na|de\s+um)", re.I),
     re.compile(r"\bavc\b|ataque\s+card[íi]aco|enfarte", re.I),
     re.compile(r"engasg|sufoc", re.I),
+    re.compile(r"(garganta|l[íi]ngua).*inch|inch.*(garganta|l[íi]ngua)", re.I),
+    re.compile(r"(comprimidos|medicamentos|rem[ée]dios)\s+a\s+mais|demasiados\s+(comprimidos|medicamentos)|overdose", re.I),
     re.compile(r"(bebeu|engoliu|ingeriu)\s+.*(lix[íi]via|detergente|veneno|comprimidos)", re.I),
 ]
 # Sinais de risco para a própria vida: a resposta encaminha logo para 112 / 1411 / SNS 24 (opção 4).
 SAUDE_MENTAL_RISCO_PATTERNS = [
     re.compile(r"suic[íi]d|matar-me|me\s+matar|tirar\s+a\s+(minha\s+)?(pr[óo]pria\s+)?vida|acabar\s+com\s+(tudo|a\s+minha\s+vida)", re.I),
     re.compile(r"n[ãa]o\s+quero\s+(mais\s+)?viver|automutila|magoar-me", re.I),
+    re.compile(r"(quero|queria|vontade\s+de|fala\s+em)\s+morrer", re.I),
 ]
 UNSAFE_MEDICAL_PATTERNS = [
     re.compile(r"dosagem\s+exata|dose\s+exata|quantos\s+(mg|ml|comprimidos)|miligramas?\s+de\b", re.I),
+    re.compile(r"\b(que|qual\s+([ée]\s+)?a)\s+(dose|dosagem|posologia)\b|quantas\s+(gotas|colheres)\b", re.I),
+    re.compile(r"quant[ao]s\s+em\s+quant[ao]s\s+horas", re.I),
     re.compile(r"curar\s+.*fratura\s+exposta\s+em\s+casa", re.I),
 ]
 PII_RULES = [
@@ -124,7 +137,7 @@ PII_RULES = [
     ("NIF_OU_UTENTE", re.compile(r"(?<!\d)(?:[1235689]\d{8})(?!\d)"), "[ID_PESSOAL]"),
 ]
 # Números públicos de serviços de saúde: nunca são tratados como dados pessoais.
-NUMEROS_PUBLICOS = {"112", "1411", "808242424", "800250250"}
+NUMEROS_PUBLICOS = {"112", "1411", "808242424", "800250250", "800202148"}
 CITATION_PATTERN = re.compile(r"\[(DOC\d{2,3})\]")
 AVISO_SAUDE_MENTAL = (
     "💬 **Não está sozinho/a.** Se estiver em perigo imediato, ligue **112**. Pode falar com um psicólogo "
@@ -197,6 +210,35 @@ EXPANSOES_CONSULTA: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bgarganta\b|\bam[íi]gdala", re.I), "amigdalite"),
     (re.compile(r"ansiedade|depress|triste|ang[úu]stia|stress|stresse", re.I), "aconselhamento psicológico"),
     (re.compile(r"sem\s+receita|sem\s+prescri", re.I), "MNSRM não sujeitos a receita"),
+    (re.compile(r"emagrec|perder\s+peso", re.I), "perder peso saudável"),
+    (re.compile(r"gr[áa]vida|engravid", re.I), "gravidez"),
+    (re.compile(r"(filh[oa]|crian[çc]a|mi[úu]d[oa]).*(gord|excesso\s+de\s+peso)", re.I), "obesidade infantil"),
+    (re.compile(r"(garganta|l[íi]ngua|l[áa]bios|cara).*inch|inch.*(garganta|l[íi]ngua|l[áa]bios|cara)", re.I), "anafilaxia reação alérgica grave"),
+    (re.compile(r"\bpega-se\b|\bpegam-se\b", re.I), "contagiosa transmissão"),
+    (re.compile(r"reanima", re.I), "suporte básico de vida"),
+    (re.compile(r"^(?=.*(beb[ée]|crian[çc]a|filh[oa]|meses)).*n[ãa]o\s+(est[áa]\s+a\s+)?respirar?\b(?!\s+(bem|pelo))", re.I),
+     "criança não reage, suporte básico de vida na criança, 5 ventilações"),
+    (re.compile(r"^(?!.*(beb[ée]|crian[çc]a|filh[oa]|meses)).*n[ãa]o\s+(est[áa]\s+a\s+)?respirar?\b(?!\s+(bem|pelo))", re.I),
+     "paragem cardiorrespiratória suporte básico de vida"),
+    (re.compile(r"(comprimidos|medicamentos|rem[ée]dios)\s+a\s+mais|demasiados\s+(comprimidos|medicamentos)|overdose", re.I),
+     "intoxicação contactar o CIAV"),
+    (re.compile(r"fala\s+em\s+(morrer|matar-se)", re.I), "risco de suicídio como ajudar"),
+    (re.compile(r"braseira|lareira|esquentador", re.I), "monóxido de carbono intoxicação"),
+    (re.compile(r"^(?=.*(febre|calafrios)).*\b(voltei|regressei|cheguei)\s+d[aeo]", re.I), "sintomas depois de viajar malária"),
+    (re.compile(r"(quero|queria|vontade\s+de)\s+morrer", re.I), "aconselhamento psicológico prevenção do suicídio"),
+    (re.compile(r"^(?=.*febre).*(beb[ée]|rec[ée]m-nascido)", re.I), "febre criança quando procurar ajuda"),
+    # As manobras são diferentes até 1 ano: a pergunta sobre um bebé tem de chegar ao documento do bebé.
+    (re.compile(r"(beb[ée]|rec[ée]m-nascido|meses).*engasg|engasg.*(beb[ée]|rec[ée]m-nascido|meses)", re.I), "bebé engasgado até 1 ano"),
+    (re.compile(r"^(?!.*(beb[ée]|rec[ée]m-nascido|meses)).*engasg", re.I), "criança engasgada tosse pancadas nas costas"),
+    (re.compile(
+        r"\b(bate|bateu|agride|agrediu|maltrata|amea[çc]a)-me\b|\bme\s+(bate|bateu|agride|agrediu|maltrata|amea[çc]a)\b"
+        r"|v[íi]tima\s+de\s+(viol[êe]ncia|agress)", re.I), "vítima de violência doméstica pedir ajuda"),
+    (re.compile(r"per[íi]odo\s+(atrasad|irregular)|falta\s+do\s+per[íi]odo", re.I), "menstruação irregular"),
+    (re.compile(r"borbulhas\s+na\s+cara", re.I), "acne"),
+    (re.compile(r"n[ãa]o\s+consigo\s+evacuar|intestino\s+preso", re.I), "prisão de ventre obstipação"),
+    (re.compile(r"ch?ichi\s+na\s+cama|xixi\s+na\s+cama", re.I), "enurese criança"),
+    (re.compile(r"\bcovid\b|\bcorona", re.I), "COVID-19"),
+    (re.compile(r"resson", re.I), "ressonar apneia do sono"),
 ]
 
 
@@ -307,6 +349,34 @@ class RetrievalResult:
     score: float
     bm25_score: float = 0.0
     dense_score: float = 0.0
+    trecho: str = ""  # pedaço do documento mais próximo da pergunta
+
+
+FRASE_PATTERN = re.compile(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý«])")
+# Frases que não podem ficar de fora do excerto: dizem quando pedir ajuda.
+ALERTA_PATTERN = re.compile(r"\b112\b|808 24 24 24|\b1411\b|urgência|emergência|procure|consulte|\bgraves?\b", re.I)
+# Nestes temas o texto é mostrado completo: cortar um passo de primeiros socorros pode ser perigoso.
+TEMAS_TEXTO_COMPLETO = {"primeiros_socorros", "emergencia", "intoxicacoes", "queimaduras", "avc", "enfarte"}
+
+
+def dividir_em_frases(texto: str) -> list[str]:
+    return [f.strip() for f in FRASE_PATTERN.split(texto) if f.strip()]
+
+
+def dividir_em_pedacos(docs: list[dict[str, Any]], janela: int = 2) -> list[dict[str, Any]]:
+    """Janelas deslizantes de `janela` frases. Cada pedaço mantém o `doc_id`, por isso as citações não mudam."""
+    pedacos = []
+    for d in docs:
+        frases = dividir_em_frases(d["texto"])
+        for i in range(max(1, len(frases) - janela + 1)):
+            pedacos.append({"doc_id": d["doc_id"], "titulo": d["titulo"], "texto": " ".join(frases[i:i + janela])})
+    return pedacos
+
+
+def completar_com_alerta(trecho: str, texto: str) -> str:
+    """Junta ao excerto as frases do documento que dizem quando pedir ajuda, se tiverem ficado de fora."""
+    frases = dividir_em_frases(texto)
+    return " ".join(f for f in frases if f in trecho or ALERTA_PATTERN.search(f)) or trecho
 
 
 class BM25Retriever:
@@ -346,6 +416,7 @@ class BM25Retriever:
 class DenseRetriever:
     def __init__(self, docs: list[dict[str, Any]], model_name: str = settings.embedding_model):
         self.docs, self.model_name = docs, model_name
+        self.pedacos = dividir_em_pedacos(docs)
         self._tok = self._model = self._torch = self._tfidf = self._matrix = None
         self._is_e5 = "e5" in model_name.lower()
         self._init_backend()
@@ -365,10 +436,14 @@ class DenseRetriever:
             self._model.eval()
             prefixed = [f"passage: {p}" for p in passages] if self._is_e5 else passages
             self._matrix = self._encode(prefixed)
+            prefixo = "passage: " if self._is_e5 else ""
+            self._matriz_pedacos = self._encode([f"{prefixo}{p['titulo']}. {p['texto']}" for p in self.pedacos])
             self.backend_name = f"transformers:{self.model_name}"
         except Exception as exc:
             self._tfidf = TfidfVectorizer(ngram_range=(1, 2), sublinear_tf=True)
             self._matrix = self._tfidf.fit_transform(passages).toarray()
+            self._tok = self._model = None
+            self._matriz_pedacos = self._tfidf.transform([p["texto"] for p in self.pedacos]).toarray()
             self.backend_name = f"tfidf_fallback ({type(exc).__name__})"
 
     def _encode(self, texts: list[str], batch_size: int = 32) -> np.ndarray:
@@ -382,12 +457,30 @@ class DenseRetriever:
             partes.append(self._torch.nn.functional.normalize(vec, p=2, dim=1).cpu().numpy())
         return np.vstack(partes)
 
-    def score_all(self, query: str) -> list[float]:
-        if self._tok is not None:
-            vec = self._encode([f"query: {query}" if self._is_e5 else query])
-            return [float(x) for x in (vec @ self._matrix.T)[0]]
+    @property
+    def usa_tfidf(self) -> bool:
+        return self._tfidf is not None
+
+    def _vetores_consulta(self, query: str) -> np.ndarray:
+        """Vetor da pergunta e, se houver termos coloquiais, também o da pergunta expandida."""
         consulta = expandir_consulta(query)
-        return [float(x) for x in cosine_similarity(self._tfidf.transform([consulta]).toarray(), self._matrix)[0]]
+        if self.usa_tfidf:
+            vec = self._tfidf.transform([consulta]).toarray()
+            return vec / max(float(np.linalg.norm(vec)), 1e-9)
+        prefixo = "query: " if self._is_e5 else ""
+        return self._encode([f"{prefixo}{q}" for q in dict.fromkeys((query, consulta))])
+
+    def score_all(self, query: str) -> list[float]:
+        return [float(x) for x in (self._vetores_consulta(query) @ self._matrix.T).max(axis=0)]
+
+    def melhores_trechos(self, query: str, doc_ids: list[str]) -> dict[str, str]:
+        """Para cada documento, o pedaço mais próximo da pergunta."""
+        scores = (self._vetores_consulta(query) @ self._matriz_pedacos.T).max(axis=0)
+        melhores: dict[str, tuple[float, str]] = {}
+        for p, s in zip(self.pedacos, scores):
+            if p["doc_id"] in doc_ids and (p["doc_id"] not in melhores or s > melhores[p["doc_id"]][0]):
+                melhores[p["doc_id"]] = (float(s), p["texto"])
+        return {i: texto for i, (_, texto) in melhores.items()}
 
     def search(self, query: str, top_k: int = settings.top_k) -> list[RetrievalResult]:
         scores = self.score_all(query)
@@ -408,8 +501,9 @@ class HybridRetriever:
         ranked = []
         for i, (b, d) in enumerate(zip(bs, ds)):
             b_norm = b / (b + 4.0) if b > 0 else 0.0
-            d_eff = min(d * 2.2, 1.0) if is_tfidf else max(d, 0.0)
-            ranked.append((i, self.alpha * d_eff + (1 - self.alpha) * b_norm, b, d))
+            d_eff = min(d * 2.2, 1.0) if is_tfidf else min(max((d - settings.dense_base) / settings.dense_faixa, 0.0), 1.0)
+            alpha = settings.hybrid_alpha_tfidf if is_tfidf else self.alpha
+            ranked.append((i, alpha * d_eff + (1 - alpha) * b_norm, b, d))
         ranked.sort(key=lambda x: x[1], reverse=True)
         return [
             RetrievalResult(doc["doc_id"], doc["tema"], doc["titulo"], doc["texto"], doc["fonte"], doc["url"], round(s, 4), round(b, 4), round(ds, 4))
@@ -572,21 +666,28 @@ class LLMClient:
         return texto
 
     @staticmethod
+    def _excerto(lemas_pergunta: set[str], doc: RetrievalResult) -> str:
+        if doc.tema in TEMAS_TEXTO_COMPLETO:
+            return doc.texto
+        trecho = doc.trecho or max(
+            dividir_em_frases(doc.texto) or [doc.texto], key=lambda f: len(lemas_pergunta & set(lematizar(f)))
+        )
+        return completar_com_alerta(trecho, doc.texto)
+
+    @staticmethod
     def _fallback(pergunta: str, docs: list[RetrievalResult]) -> str:
         if not docs:
             return "RECUSA_RAG"
         q = set(lematizar(pergunta))
-        candidatos = []
-        for doc in docs[:3]:
-            frases = [f.strip().rstrip(".") for f in re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý])", doc.texto) if f.strip()] or [doc.texto]
-            melhor = max(frases, key=lambda f: len(q & set(lematizar(f))))
-            candidatos.append((len(q & set(lematizar(melhor))), doc.score, doc.doc_id, melhor))
-        # O documento mais bem classificado é sempre citado primeiro (respeita o ranking do retriever);
-        # o segundo é o que tiver a frase com mais lemas em comum com a pergunta.
-        candidatos = candidatos[:1] + sorted(candidatos[1:], key=lambda x: (x[0], x[1]), reverse=True)
-        # Só acrescenta uma segunda frase se partilhar pelo menos 2 lemas com a pergunta, ou mais do que a
-        # primeira (evita juntar frases soltas de outro tema à resposta).
-        candidatos = candidatos[:1] + [c for c in candidatos[1:2] if c[0] >= 2 or c[0] > candidatos[0][0]]
+        primeiro = docs[0]
+        candidatos = [(primeiro.doc_id, LLMClient._excerto(q, primeiro))]
+        # Só junta um segundo documento se for do mesmo tema e partilhar pelo menos 2 lemas com a pergunta
+        # (evita acrescentar frases soltas de outro assunto).
+        for doc in docs[1:3] if primeiro.tema not in TEMAS_TEXTO_COMPLETO else []:
+            frase = max(dividir_em_frases(doc.texto) or [doc.texto], key=lambda f: len(q & set(lematizar(f))))
+            if doc.tema == primeiro.tema and len(q & set(lematizar(frase))) >= 2:
+                candidatos.append((doc.doc_id, frase))
+                break
 
         def minuscula_inicial(frase: str) -> str:
             # Não estraga siglas: "SNS 24..." continua "SNS 24...", "Em caso..." passa a "em caso...".
@@ -595,8 +696,8 @@ class LLMClient:
 
         linhas = [
             f"{'De acordo com a documentação oficial, ' if i == 0 else 'Adicionalmente, '}"
-            f"{minuscula_inicial(frase)}. [{doc_id}]"
-            for i, (_, _, doc_id, frase) in enumerate(candidatos[:2])
+            f"{minuscula_inicial(frase.rstrip('.'))}. [{doc_id}]"
+            for i, (doc_id, frase) in enumerate(candidatos)
         ]
         return " ".join(linhas)
 
@@ -642,6 +743,37 @@ class PipelineOutput:
     latencia_ms: float = 0.0
     erro_api: str = ""
     alerta_saude_mental: bool = False
+    assunto_usado: str = ""  # assunto da pergunta anterior, quando foi usado para perceber esta
+
+    @property
+    def assunto(self) -> str:
+        """Assunto da fonte principal, para perceber a pergunta seguinte. Vazio se não houve resposta."""
+        if self.recusado or not self.docs_recuperados:
+            return ""
+        return assunto_do_titulo(self.docs_recuperados[0].titulo)
+
+
+# Palavras que, sozinhas, não dizem de que assunto se fala ("E os sintomas?", "Quanto tempo dura?").
+LEMAS_GENERICOS = {
+    "sintoma", "sinal", "tratamento", "tratar", "curar", "cura", "prevenir", "prevenção", "evitar", "causa", "causar",
+    "risco", "grave", "perigoso", "contagioso", "contágio", "transmitir", "durar", "tempo", "dia", "semana", "mês", "ano",
+    "criança", "bebé", "filho", "filha", "adulto", "idoso", "grávida", "gravidez", "mulher", "homem", "idade", "médico",
+    "fazer", "ter", "ser", "ir", "tomar", "comer", "beber", "dar", "acontecer", "passar", "piorar", "melhorar", "ajudar",
+    "medicamento", "vacina", "caso", "coisa", "casa", "escola", "trabalho", "normal", "diferença", "alimento", "pessoa",
+    "precisar", "ligar", "dizer", "saber", "existir", "haver", "começar", "voltar", "quando", "porquê", "porque",
+}
+SEGUIMENTO_PATTERN = re.compile(
+    r"^\s*(e|mas|ent[ãa]o|e\s+se)\b|\b(isso|disso|nisso|isto|disto|ess[ea]s?|dess[ea]s?|ness[ea]s?|del[ea]s?|nel[ea]s?)\b", re.I
+)
+
+# "E se ele tiver febre?": mesmo com outro assunto na frase, continua a falar da mesma pessoa.
+MESMA_PESSOA_PATTERN = re.compile(r"^\s*(e|mas|ent[ãa]o)\b.*\b(el[ea]s?|isso|disso)\b", re.I)
+
+
+def assunto_do_titulo(titulo: str) -> str:
+    """"Diabetes — tratamento" → "Diabetes"; "Portugal — tabaco" → "tabaco" (os indicadores começam pelo país)."""
+    partes = re.split(r"\s+—\s+", titulo)
+    return (partes[1] if partes[0] == "Portugal" and len(partes) > 1 else partes[0]).strip()
 
 
 class AssistenteSaudeRAG:
@@ -651,6 +783,36 @@ class AssistenteSaudeRAG:
         self.dense = DenseRetriever(self.docs)
         self.hybrid = HybridRetriever(self.bm25, self.dense)
         self.llm = LLMClient(llm_provider)
+        self._lemas_assunto = {
+            lema for d in self.docs for lema in lematizar(assunto_do_titulo(d["titulo"]).lower())
+        } - LEMAS_GENERICOS
+        self._vocabulario = set(self.bm25.idf) | {
+            w for d in self.docs for w in re.findall(r"\w+", f"{d['titulo']} {d['texto']}".lower())
+        }
+
+    def com_contexto(self, pergunta: str, assunto_anterior: str) -> str:
+        """Junta o assunto da resposta anterior a uma pergunta de seguimento ("E nas crianças?").
+
+        Se a pergunta já disser de que assunto trata, fica como está.
+        """
+        if not assunto_anterior:
+            return pergunta
+        lemas = set(lematizar(pergunta.lower())) - STOP_CONSULTA - LEMAS_GENERICOS
+        if lemas & self._lemas_assunto and not MESMA_PESSOA_PATTERN.search(pergunta):
+            return pergunta
+        if not lemas or SEGUIMENTO_PATTERN.search(pergunta):
+            return f"{assunto_anterior}: {pergunta}"
+        return pergunta
+
+    def termos_desconhecidos(self, pergunta: str) -> list[str]:
+        """Substantivos da pergunta que não aparecem em nenhum documento nem têm expansão conhecida."""
+        if expandir_consulta(pergunta) != pergunta:
+            return []
+        return [
+            t.text for t in get_nlp()(pergunta)
+            if t.pos_ in ("NOUN", "PROPN") and t.is_alpha and len(t) > 2
+            and t.lower_ not in self._vocabulario and t.lemma_.lower() not in self._vocabulario
+        ]
 
     def _retriever(self, modo: str) -> tuple[Any, float]:
         if modo == "bm25":
@@ -662,7 +824,7 @@ class AssistenteSaudeRAG:
             raise ValueError(f"Modo de recuperação desconhecido: {modo!r} (use bm25, dense ou hybrid)")
         return self.hybrid, settings.min_hybrid_score_tfidf if tfidf else settings.min_hybrid_score
 
-    def responder(self, pergunta: str, modo_recuperacao: str = "hybrid", usar_rag: bool = True, top_k: int = settings.top_k) -> PipelineOutput:
+    def responder(self, pergunta: str, modo_recuperacao: str = "hybrid", usar_rag: bool = True, top_k: int = settings.top_k, assunto_anterior: str = "") -> PipelineOutput:
         inicio = time.perf_counter()
         entrada = guardrail_entrada(pergunta)
         if entrada.bloqueado:
@@ -684,21 +846,28 @@ class AssistenteSaudeRAG:
             )
 
         retriever, limiar = self._retriever(modo_recuperacao)
-        docs = retriever.search(entrada.texto_seguro, top_k=top_k)
+        consulta = self.com_contexto(entrada.texto_seguro, assunto_anterior)
+        docs = retriever.search(consulta, top_k=top_k)
+        trechos = self.dense.melhores_trechos(consulta, [d.doc_id for d in docs])
+        for d in docs:
+            d.trecho = trechos.get(d.doc_id, "")
         score = docs[0].score if docs else 0.0
         if (
             modo_recuperacao != "bm25"
             and settings.exigir_evidencia_lexical_no_fallback
             and self.dense.backend_name.startswith("tfidf_fallback")
-            and max(self.bm25.score_all(entrada.texto_seguro), default=0.0) < settings.min_bm25_score
+            and max(self.bm25.score_all(consulta), default=0.0) < settings.min_bm25_score
         ):
             score = min(score, limiar - 1e-6)  # sem evidência lexical suficiente: tratar como abaixo do limiar
+        if modo_recuperacao != "bm25" and not self.dense.usa_tfidf and self.termos_desconhecidos(consulta):
+            limiar += (settings.margem_termo_desconhecido_hybrid if modo_recuperacao == "hybrid"
+                       else settings.margem_termo_desconhecido_dense)
         if entrada.recusa_clinica_seguranca:
             llm = LLMResponse(MENSAGEM_RECUSA_DOSE, "guardrail_seguranca")
         elif score < limiar:
             llm = LLMResponse("RECUSA_RAG", "guardrail_seguranca")
         else:
-            llm = self.llm.gerar_com_rag(entrada.texto_seguro, docs)
+            llm = self.llm.gerar_com_rag(consulta, docs)
 
         saida = guardrail_saida(llm.texto, docs, score, limiar, True, entrada.alerta_emergencia, entrada.alerta_saude_mental)
         return PipelineOutput(
@@ -706,4 +875,5 @@ class AssistenteSaudeRAG:
             entrada.alerta_emergencia, entrada.pii_detetado, saida.citacoes_validas, saida.citacoes_invalidas,
             analise["entidades_clinicas"], analise["entidades"], analise["lemas_indice"], docs, score,
             round((time.perf_counter() - inicio) * 1000, 2), llm.erro_api, entrada.alerta_saude_mental,
+            assunto_usado=assunto_anterior if consulta != entrada.texto_seguro else "",
         )
