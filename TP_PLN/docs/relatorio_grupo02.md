@@ -294,8 +294,7 @@ Antes de 14/12, durante os checkpoints C1 a C6, o grupo usou o Claude (claude.ai
 | :--- | :--- | :--- | :--- | :--- |
 | Início do projeto | Esqueleto do código (Antigravity) | Pedido para gerar o esqueleto de um chatbot que pode ser usado na saúde | Estrutura base do código, depois reescrita pelo grupo | — |
 | Out.–dez. (C1–C6) | Código e dados | Pedidos de orientação ao Claude (claude.ai): como estruturar o pipeline spaCy e a recuperação, e onde encontrar fontes oficiais de saúde para Portugal | Explicações e sugestões de fontes, aplicadas pelo grupo | — |
-| 14/12 | Código e corpus | "Melhore este código mantendo a proposta inicial e procure mais dados para serem adicionados, foco em Portugal porque é o único país neste projeto." | 33 novos documentos de fontes portuguesas; expansão de consulta; correções de segurança | Picada de peixe-aranha não incluída (página do INEM não verificável) |
-| 14/12 | Corpus OMS | Pedido para acrescentar documentos da OMS com dados de Portugal, verificados como os restantes | 11 documentos da OMS (DOC44–DOC54) | — |
+| 14/12 | Código e corpus | "Procure dados na OMS que sejam relevantes para Portugal." | 11 documentos da OMS com dados de Portugal (DOC44–DOC54) e ajustes no código | — |
 | 15/12 | Verificação | Pedido para correr os testes, a avaliação e a aplicação e indicar o que funciona e o que falha | Correção do *fallback* que juntava frases sem relação | — |
 | 15/12 | Ferramentas | Abrir o projeto no VS Code e enviá-lo para o GitHub | Configuração do VS Code e repositório | — |
 | 18/12 | Revisão | "Leia a segunda parte deste slide e verifique se o projeto que foi feito corresponde ao pedido." | Lista de requisitos em falta | — |
