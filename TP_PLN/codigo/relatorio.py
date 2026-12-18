@@ -131,12 +131,12 @@ def gerar_figuras() -> None:
 
 
 CSS = """
-@page { size: A4; margin: 2cm; }
-body { font-family: Calibri, Segoe UI, Arial, sans-serif; font-size: 10.5pt; line-height: 1.4; color: #1a1a1a; margin: 0; }
-.cover { text-align: center; padding-top: 150px; page-break-after: always; }
-.cover h1 { border: none; font-size: 26pt; color: #1f4e79; margin: 0 0 14px; }
-.cover .sub { font-size: 13pt; color: #444; margin-bottom: 36px; }
-.cover .meta { font-size: 11pt; line-height: 1.8; }
+@page { size: A4; margin: 1.7cm; }
+body { font-family: Calibri, Segoe UI, Arial, sans-serif; font-size: 12pt; line-height: 1.3; color: #1a1a1a; margin: 0; }
+.cover { text-align: center; padding-top: 60px; page-break-after: always; }
+.cover h1 { border: none; font-size: 24pt; color: #1f4e79; margin: 0 0 14px; }
+.cover .sub { font-size: 12pt; color: #444; margin-bottom: 36px; }
+.cover .meta { font-size: 12pt; line-height: 1.8; }
 h1 { font-size: 18pt; color: #1f4e79; border-bottom: 2px solid #1f4e79; padding-bottom: 5px; page-break-after: avoid; }
 h2 { font-size: 14pt; color: #1f4e79; margin-top: 18px; page-break-after: avoid; }
 h3 { font-size: 11.5pt; color: #2e75b6; page-break-after: avoid; }
@@ -169,7 +169,8 @@ def gerar_html(md_path: Path, saida: Path) -> None:
 
     capa = f"""
     <div class="cover">
-      <div style="letter-spacing:2px;color:#2e75b6;text-transform:uppercase;font-size:10pt;">Projeto Prático de PLN · 2026/2027</div>
+      <img src="figuras/logo_isla_santarem.svg" alt="ISLA Santarém" style="width:150px;margin:0 auto 40px;">
+      <div style="letter-spacing:2px;color:#2e75b6;text-transform:uppercase;font-size:12pt;">Projeto Prático de PLN · 2026/2027</div>
       <h1>{titulo}</h1>
       <div class="sub">Linha C — Assistente com RAG · PT-PT · SNS 24 / DGS / INEM / Infarmed</div>
       <div class="meta"><strong>Unidade curricular:</strong> Processamento de Linguagem Natural (PLN)<br>
@@ -177,7 +178,7 @@ def gerar_html(md_path: Path, saida: Path) -> None:
       <strong>Docente:</strong> Pedro Nuno Alexandre Sobreiro<br><br>
       <strong>Grupo 02</strong><br>Djalo Sadjo · João Francisco · Benvindo Elias<br><br>
       ISLA Santarém · 18 de dezembro de 2026</div>
-      <div style="margin-top:34px;padding:7px 14px;border:1px solid #2e75b6;display:inline-block;color:#1f4e79;font-size:10pt;">
+      <div style="margin-top:34px;padding:7px 14px;border:1px solid #2e75b6;display:inline-block;color:#1f4e79;font-size:12pt;">
       Entrega final — 18/12/2026</div>
     </div>"""
     html = f"""<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8"><title>{titulo}</title>
