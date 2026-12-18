@@ -241,11 +241,11 @@ O código tem 37 testes automáticos (`pytest codigo/tests`), que correm sem cha
 
 | Elemento | 1.º papel | Depois da rotação | Principais contribuições |
 | :--- | :--- | :--- | :--- |
-| Bemvindo Elias | Gestão de dados e corpus; revisão do código | Engenharia do pipeline (escrita do código); depois testes | Aquisição e verificação das fontes oficiais (SNS 24, DGS, INEM, Infarmed, OMS); revisão do código; escrita de código; testes |
+| Benvindo Elias | Gestão de dados e corpus; revisão do código | Engenharia do pipeline (escrita do código); depois testes | Aquisição e verificação das fontes oficiais (SNS 24, DGS, INEM, Infarmed, OMS); revisão do código; escrita de código; testes |
 | Djalo Sadjo | Engenharia do pipeline (código) | Gestão de dados e corpus (aquisição de dados) | Pipeline spaCy, recuperação BM25/e5/híbrida, guardrails e app Streamlit; aquisição de dados |
 | João Francisco | Avaliação (testes) e implementação dos dados | Revisão do código e implementação de novas funcionalidades | Testes e avaliação; integração dos dados no corpus e nas perguntas; revisão do código; novas funcionalidades |
 
-**Rotação de papéis.** Houve duas trocas: (1) o Bemvindo e o Djalo trocaram de papéis, passando o Bemvindo a escrever código e o Djalo a fazer a aquisição de dados; (2) o João Francisco e o Bemvindo trocaram entre os testes e a revisão do código com implementação de novas funcionalidades. Assim, cada elemento passou por pelo menos dois papéis e todos conhecem o corpus, o pipeline e a avaliação, o que prepara a defesa individual.
+**Rotação de papéis.** Houve duas trocas: (1) o Benvindo e o Djalo trocaram de papéis, passando o Benvindo a escrever código e o Djalo a fazer a aquisição de dados; (2) o João Francisco e o Benvindo trocaram entre os testes e a revisão do código com implementação de novas funcionalidades. Assim, cada elemento passou por pelo menos dois papéis e todos conhecem o corpus, o pipeline e a avaliação, o que prepara a defesa individual.
 
 Papéis do enunciado: gestão de dados e corpus; engenharia do pipeline; avaliação e análise de erros; documentação e relatório; coordenação e apresentação.
 
