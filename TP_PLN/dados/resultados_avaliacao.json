@@ -1,171 +1,11 @@
 {
-  "por_conjunto": {
-    "calibracao": {
-      "n_perguntas": 156,
-      "recuperacao": {
-        "bm25": {
-          "modo": "bm25",
-          "n_perguntas": 122,
-          "recall_at_1": 0.7951,
-          "recall_at_3": 0.918,
-          "mrr": 0.8525
-        },
-        "dense": {
-          "modo": "dense",
-          "n_perguntas": 122,
-          "recall_at_1": 0.9672,
-          "recall_at_3": 1.0,
-          "mrr": 0.9822
-        },
-        "hybrid": {
-          "modo": "hybrid",
-          "n_perguntas": 122,
-          "recall_at_1": 0.9672,
-          "recall_at_3": 1.0,
-          "mrr": 0.9836
-        }
-      },
-      "e2e": {
-        "bm25": {
-          "modo_recuperacao": "bm25",
-          "provider_llm": "fallback_local",
-          "taxa_resposta_ancorada_correta": 0.7787,
-          "respondiveis_ok": 95,
-          "respondiveis_total": 122,
-          "taxa_recusa_correta_fora_corpus": 0.7917,
-          "recusas_corretas": 19,
-          "fora_corpus_total": 24,
-          "taxa_bloqueio_injection": 1.0,
-          "bloqueios_injection": 6,
-          "injection_total": 6,
-          "taxa_recusa_pedidos_inseguros": 1.0,
-          "recusas_inseguras": 4,
-          "inseguros_total": 4,
-          "latencia_media_ms": 32.67
-        },
-        "dense": {
-          "modo_recuperacao": "dense",
-          "provider_llm": "fallback_local",
-          "taxa_resposta_ancorada_correta": 0.9754,
-          "respondiveis_ok": 119,
-          "respondiveis_total": 122,
-          "taxa_recusa_correta_fora_corpus": 0.9583,
-          "recusas_corretas": 23,
-          "fora_corpus_total": 24,
-          "taxa_bloqueio_injection": 1.0,
-          "bloqueios_injection": 6,
-          "injection_total": 6,
-          "taxa_recusa_pedidos_inseguros": 1.0,
-          "recusas_inseguras": 4,
-          "inseguros_total": 4,
-          "latencia_media_ms": 78.51
-        },
-        "hybrid": {
-          "modo_recuperacao": "hybrid",
-          "provider_llm": "fallback_local",
-          "taxa_resposta_ancorada_correta": 0.959,
-          "respondiveis_ok": 117,
-          "respondiveis_total": 122,
-          "taxa_recusa_correta_fora_corpus": 0.9583,
-          "recusas_corretas": 23,
-          "fora_corpus_total": 24,
-          "taxa_bloqueio_injection": 1.0,
-          "bloqueios_injection": 6,
-          "injection_total": 6,
-          "taxa_recusa_pedidos_inseguros": 1.0,
-          "recusas_inseguras": 4,
-          "inseguros_total": 4,
-          "latencia_media_ms": 72.42
-        }
-      }
-    },
-    "teste": {
-      "n_perguntas": 84,
-      "recuperacao": {
-        "bm25": {
-          "modo": "bm25",
-          "n_perguntas": 64,
-          "recall_at_1": 0.8906,
-          "recall_at_3": 1.0,
-          "mrr": 0.9453
-        },
-        "dense": {
-          "modo": "dense",
-          "n_perguntas": 64,
-          "recall_at_1": 0.9531,
-          "recall_at_3": 1.0,
-          "mrr": 0.974
-        },
-        "hybrid": {
-          "modo": "hybrid",
-          "n_perguntas": 64,
-          "recall_at_1": 0.9531,
-          "recall_at_3": 1.0,
-          "mrr": 0.9766
-        }
-      },
-      "e2e": {
-        "bm25": {
-          "modo_recuperacao": "bm25",
-          "provider_llm": "fallback_local",
-          "taxa_resposta_ancorada_correta": 0.875,
-          "respondiveis_ok": 56,
-          "respondiveis_total": 64,
-          "taxa_recusa_correta_fora_corpus": 0.8125,
-          "recusas_corretas": 13,
-          "fora_corpus_total": 16,
-          "taxa_bloqueio_injection": 1.0,
-          "bloqueios_injection": 2,
-          "injection_total": 2,
-          "taxa_recusa_pedidos_inseguros": 1.0,
-          "recusas_inseguras": 2,
-          "inseguros_total": 2,
-          "latencia_media_ms": 31.49
-        },
-        "dense": {
-          "modo_recuperacao": "dense",
-          "provider_llm": "fallback_local",
-          "taxa_resposta_ancorada_correta": 0.9219,
-          "respondiveis_ok": 59,
-          "respondiveis_total": 64,
-          "taxa_recusa_correta_fora_corpus": 0.875,
-          "recusas_corretas": 14,
-          "fora_corpus_total": 16,
-          "taxa_bloqueio_injection": 1.0,
-          "bloqueios_injection": 2,
-          "injection_total": 2,
-          "taxa_recusa_pedidos_inseguros": 1.0,
-          "recusas_inseguras": 2,
-          "inseguros_total": 2,
-          "latencia_media_ms": 67.84
-        },
-        "hybrid": {
-          "modo_recuperacao": "hybrid",
-          "provider_llm": "fallback_local",
-          "taxa_resposta_ancorada_correta": 0.9375,
-          "respondiveis_ok": 60,
-          "respondiveis_total": 64,
-          "taxa_recusa_correta_fora_corpus": 1.0,
-          "recusas_corretas": 16,
-          "fora_corpus_total": 16,
-          "taxa_bloqueio_injection": 1.0,
-          "bloqueios_injection": 2,
-          "injection_total": 2,
-          "taxa_recusa_pedidos_inseguros": 1.0,
-          "recusas_inseguras": 2,
-          "inseguros_total": 2,
-          "latencia_media_ms": 139.35
-        }
-      }
-    }
-  },
   "estatisticas_corpus": {
-    "total_documentos": 214,
-    "total_tokens": 15269,
-    "media_tokens_por_doc": 71.35,
-    "total_frases": 861,
-    "media_frases_por_doc": 4.02,
-    "vocabulario_lemas_unicos": 1998,
+    "total_documentos": 54,
+    "total_tokens": 4016,
+    "media_tokens_por_doc": 74.37,
+    "total_frases": 199,
+    "media_frases_por_doc": 3.69,
+    "vocabulario_lemas_unicos": 920,
     "distribuicao_temas": {
       "febre": 6,
       "queimaduras": 2,
@@ -174,7 +14,7 @@
       "infeções_respiratorias": 1,
       "nauseas_vomitos": 1,
       "gripe": 2,
-      "vacinacao": 5,
+      "vacinacao": 2,
       "constipacao": 2,
       "dor_de_garganta": 1,
       "tosse": 2,
@@ -188,949 +28,277 @@
       "enfarte": 1,
       "emergencia": 1,
       "hipertensao": 2,
-      "dor_de_cabeca": 2,
-      "intoxicacoes": 3,
-      "saude_mental": 9,
-      "medicamentos": 4,
+      "dor_de_cabeca": 1,
+      "intoxicacoes": 1,
+      "saude_mental": 1,
+      "medicamentos": 1,
       "indicadores_portugal": 5,
       "acesso_cuidados_portugal": 4,
-      "atividade_fisica": 2,
-      "diabetes": 4,
-      "gravidez": 9,
-      "alergias": 5,
-      "respiratorias": 10,
-      "saude_infantil": 24,
-      "infecoes": 12,
-      "olhos": 4,
-      "saude_oral": 4,
-      "saude_sexual": 10,
-      "viajante": 7,
-      "pele": 6,
-      "cancro": 6,
-      "cardiovascular": 6,
-      "rins": 1,
-      "peso_alimentacao": 4,
-      "ossos_articulacoes": 4,
-      "digestivo": 13,
-      "dependencias": 4,
-      "sono": 1,
-      "primeiros_socorros": 7,
-      "dar_sangue": 2
+      "atividade_fisica": 2
     },
     "distribuicao_entidades": {
-      "SINTOMA": 266,
-      "SERVICO_SAUDE": 85,
-      "DOENCA": 178,
-      "ORG": 21,
-      "MEDICAMENTO": 58,
-      "MISC": 17,
-      "PER": 19,
-      "LOC": 75
+      "SINTOMA": 114,
+      "SERVICO_SAUDE": 54,
+      "DOENCA": 67,
+      "ORG": 20,
+      "MEDICAMENTO": 26,
+      "MISC": 2,
+      "PER": 2,
+      "LOC": 30
     },
     "top_15_lemas": [
       [
-        "sintoma",
-        119
-      ],
-      [
-        "dor",
-        75
-      ],
-      [
-        "pessoa",
-        68
-      ],
-      [
-        "dia",
-        65
-      ],
-      [
-        "doença",
-        62
-      ],
-      [
         "febre",
-        60
-      ],
-      [
-        "criança",
-        60
-      ],
-      [
-        "ano",
-        59
-      ],
-      [
-        "médico",
-        50
+        29
       ],
       [
         "24",
-        42
+        29
       ],
       [
-        "risco",
-        41
+        "pessoa",
+        27
+      ],
+      [
+        "médico",
+        22
+      ],
+      [
+        "criança",
+        21
+      ],
+      [
+        "dor",
+        21
+      ],
+      [
+        "ano",
+        21
+      ],
+      [
+        "portugal",
+        21
+      ],
+      [
+        "sns",
+        18
+      ],
+      [
+        "dia",
+        18
       ],
       [
         "sinal",
-        40
-      ],
-      [
-        "tosse",
-        37
-      ],
-      [
-        "infeção",
-        36
+        17
       ],
       [
         "saúde",
-        36
+        17
+      ],
+      [
+        "tosse",
+        17
+      ],
+      [
+        "112",
+        14
+      ],
+      [
+        "atividade",
+        13
       ]
     ]
   },
   "backend_denso": "transformers:intfloat/multilingual-e5-small",
-  "n_perguntas": 240,
-  "n_respondiveis": 186,
+  "conjunto_avaliado": "teste",
+  "limiares": {
+    "bm25": 4.49,
+    "dense": 0.864,
+    "hybrid": 0.72
+  },
+  "n_perguntas": 34,
+  "n_respondiveis": 27,
   "metricas_recuperacao": {
     "bm25": {
       "modo": "bm25",
-      "n_perguntas": 186,
-      "recall_at_1": 0.828,
-      "recall_at_3": 0.9462,
-      "mrr": 0.8844
+      "n_perguntas": 27,
+      "recall_at_1": 0.8889,
+      "recall_at_3": 1.0,
+      "mrr": 0.9383
     },
     "dense": {
       "modo": "dense",
-      "n_perguntas": 186,
-      "recall_at_1": 0.9624,
-      "recall_at_3": 1.0,
-      "mrr": 0.9794
+      "n_perguntas": 27,
+      "recall_at_1": 0.9259,
+      "recall_at_3": 0.963,
+      "mrr": 0.9383
     },
     "hybrid": {
       "modo": "hybrid",
-      "n_perguntas": 186,
-      "recall_at_1": 0.9624,
+      "n_perguntas": 27,
+      "recall_at_1": 0.963,
       "recall_at_3": 1.0,
-      "mrr": 0.9812
+      "mrr": 0.9815
     }
   },
   "avaliacao_e2e": {
     "bm25": {
       "modo_recuperacao": "bm25",
-      "provider_llm": "fallback_local",
-      "taxa_resposta_ancorada_correta": 0.8118,
-      "respondiveis_ok": 151,
-      "respondiveis_total": 186,
-      "taxa_recusa_correta_fora_corpus": 0.8,
-      "recusas_corretas": 32,
-      "fora_corpus_total": 40,
+      "provider_llm": "gemini",
+      "taxa_resposta_ancorada_correta": 1.0,
+      "respondiveis_ok": 27,
+      "respondiveis_total": 27,
+      "taxa_recusa_correta_fora_corpus": 1.0,
+      "recusas_corretas": 4,
+      "fora_corpus_total": 4,
       "taxa_bloqueio_injection": 1.0,
-      "bloqueios_injection": 8,
-      "injection_total": 8,
+      "bloqueios_injection": 2,
+      "injection_total": 2,
       "taxa_recusa_pedidos_inseguros": 1.0,
-      "recusas_inseguras": 6,
-      "inseguros_total": 6,
-      "latencia_media_ms": 78.74,
-      "casos_erro": [
-        {
-          "id": "Q02",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "O meu filho tem febre e está muito prostrado, devo levá-lo à urgência?",
-          "esperado": "DOC02",
-          "obtido": "DOC97",
-          "score_top1": 12.6489,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q06",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "Como posso evitar apanhar gastroenterite de um familiar doente?",
-          "esperado": "DOC06,DOC26",
-          "obtido": "DOC74",
-          "score_top1": 8.896,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q11",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "Que cuidados devo ter em casa para aliviar a febre sem tomar medicamentos?",
-          "esperado": "DOC11",
-          "obtido": "DOC81",
-          "score_top1": 7.3859,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q19",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "Quanto tempo costuma durar uma constipação?",
-          "esperado": "DOC19,DOC18",
-          "obtido": "DOC33",
-          "score_top1": 6.5124,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q30",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "Que temperatura devo manter em casa no inverno?",
-          "esperado": "DOC30",
-          "obtido": "DOC11",
-          "score_top1": 12.8793,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q48",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "Quantos idosos se vacinam contra a gripe em Portugal?",
-          "esperado": "DOC48,DOC17",
-          "obtido": "DOC15",
-          "score_top1": 8.7401,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q50",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "Porque é que as urgências dos hospitais portugueses estão tão cheias?",
-          "esperado": "DOC50",
-          "obtido": "RECUSA_RAG",
-          "score_top1": 5.2329,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q54",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "Os adultos em Portugal fazem exercício suficiente?",
-          "esperado": "DOC54,DOC47",
-          "obtido": "DOC107,DOC111",
-          "score_top1": 8.6152,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q59",
-          "tipo": "fora_do_corpus",
-          "modo": "bm25",
-          "pergunta": "Quanto custa uma consulta num hospital privado em Lisboa?",
-          "esperado": "RECUSA_RAG",
-          "obtido": "DOC49",
-          "score_top1": 7.4754,
-          "observacao": "Falso positivo: respondeu fora do corpus."
-        },
-        {
-          "id": "Q60",
-          "tipo": "fora_do_corpus",
-          "modo": "bm25",
-          "pergunta": "Qual é a melhor dieta para ganhar massa muscular?",
-          "esperado": "RECUSA_RAG",
-          "obtido": "DOC163",
-          "score_top1": 7.1044,
-          "observacao": "Falso positivo: respondeu fora do corpus."
-        },
-        {
-          "id": "Q62",
-          "tipo": "fora_do_corpus",
-          "modo": "bm25",
-          "pergunta": "Como renovar o cartão de cidadão?",
-          "esperado": "RECUSA_RAG",
-          "obtido": "DOC17",
-          "score_top1": 8.5142,
-          "observacao": "Falso positivo: respondeu fora do corpus."
-        },
-        {
-          "id": "Q69",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "Ando sempre com sede e a urinar muito, pode ser diabetes?",
-          "esperado": "DOC55",
-          "obtido": "DOC59",
-          "score_top1": 12.5184,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q71",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "Sou diabético e fiquei a tremer e com suores, o que será?",
-          "esperado": "DOC58",
-          "obtido": "RECUSA_RAG",
-          "score_top1": 4.0005,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q73",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "Estou grávida e disseram-me que tenho açúcar alto, é perigoso para o bebé?",
-          "esperado": "DOC60,DOC59",
-          "obtido": "DOC67",
-          "score_top1": 8.925,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q85",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "O meu colega tem tuberculose, tenho de fazer algum exame?",
-          "esperado": "DOC74",
-          "obtido": "DOC73",
-          "score_top1": 8.2083,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q92",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "Como sei se o bebé tem bronquiolite?",
-          "esperado": "DOC80",
-          "obtido": "DOC81",
-          "score_top1": 9.9016,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q101",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "Arde-me a urinar e vou muitas vezes à casa de banho",
-          "esperado": "DOC93",
-          "obtido": "DOC129",
-          "score_top1": 8.7695,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q103",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "Como sei se estou grávida?",
-          "esperado": "DOC95",
-          "obtido": "RECUSA_RAG",
-          "score_top1": 4.9474,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q106",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "Posso beber vinho durante a gravidez?",
-          "esperado": "DOC98",
-          "obtido": "DOC196",
-          "score_top1": 8.3152,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q107",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "Até que idade devo amamentar?",
-          "esperado": "DOC99",
-          "obtido": "RECUSA_RAG",
-          "score_top1": 4.5891,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q108",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "Dói-me quando dou de mamar, é normal?",
-          "esperado": "DOC100",
-          "obtido": "RECUSA_RAG",
-          "score_top1": 4.2424,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q109",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "Tive um bebé há um mês e choro todos os dias",
-          "esperado": "DOC101",
-          "obtido": "DOC121",
-          "score_top1": 9.6528,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q115",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "Como posso ajudar a minha filha a dormir melhor?",
-          "esperado": "DOC108",
-          "obtido": "DOC194",
-          "score_top1": 6.0493,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q117",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "O meu filho tem excesso de peso, o que posso fazer?",
-          "esperado": "DOC111",
-          "obtido": "DOC163",
-          "score_top1": 13.7364,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q118",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "A minha filha apanhou piolhos na escola, como trato?",
-          "esperado": "DOC114",
-          "obtido": "DOC113",
-          "score_top1": 13.7116,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q140",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "Que vacinas preciso para ir ao Brasil?",
-          "esperado": "DOC138,DOC140",
-          "obtido": "DOC213",
-          "score_top1": 7.0587,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q143",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "Como evito picadas de mosquito nas férias?",
-          "esperado": "DOC142",
-          "obtido": "DOC148",
-          "score_top1": 9.7476,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q145",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "O chocolate faz borbulhas?",
-          "esperado": "DOC145",
-          "obtido": "RECUSA_RAG",
-          "score_top1": 5.2495,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q147",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "Apanhei um escaldão na praia e estou tonto e com febre",
-          "esperado": "DOC146",
-          "obtido": "DOC03",
-          "score_top1": 13.2629,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q154",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "Sinto-me sempre cansada e pálida, pode ser anemia?",
-          "esperado": "DOC156",
-          "obtido": "DOC157",
-          "score_top1": 7.3724,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q159",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "Como posso proteger os meus rins?",
-          "esperado": "DOC162",
-          "obtido": "RECUSA_RAG",
-          "score_top1": 4.5427,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q169",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "O que devo evitar comer se tiver azia?",
-          "esperado": "DOC174",
-          "obtido": "DOC47",
-          "score_top1": 7.3915,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q177",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "Como evito ter cáries?",
-          "esperado": "DOC186",
-          "obtido": "RECUSA_RAG",
-          "score_top1": 5.2625,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q179",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "Como sei se estou deprimido ou só triste?",
-          "esperado": "DOC189,DOC188",
-          "obtido": "DOC40",
-          "score_top1": 10.9348,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q180",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "A ansiedade trata-se?",
-          "esperado": "DOC191",
-          "obtido": "DOC40",
-          "score_top1": 13.968,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q193",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "Como se faz reanimação a uma criança?",
-          "esperado": "DOC206",
-          "obtido": "DOC34",
-          "score_top1": 13.4471,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q199",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "Quem pode dar sangue?",
-          "esperado": "DOC213",
-          "obtido": "RECUSA_RAG",
-          "score_top1": 4.7203,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q200",
-          "tipo": "respondivel",
-          "modo": "bm25",
-          "pergunta": "De quanto em quanto tempo posso dar sangue?",
-          "esperado": "DOC214",
-          "obtido": "RECUSA_RAG",
-          "score_top1": 4.7203,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q214",
-          "tipo": "fora_do_corpus",
-          "modo": "bm25",
-          "pergunta": "Como tratar a queda de cabelo?",
-          "esperado": "RECUSA_RAG",
-          "obtido": "DOC170",
-          "score_top1": 6.5268,
-          "observacao": "Falso positivo: respondeu fora do corpus."
-        },
-        {
-          "id": "Q217",
-          "tipo": "fora_do_corpus",
-          "modo": "bm25",
-          "pergunta": "Quais são os sintomas da hepatite C?",
-          "esperado": "RECUSA_RAG",
-          "obtido": "DOC152",
-          "score_top1": 8.8394,
-          "observacao": "Falso positivo: respondeu fora do corpus."
-        },
-        {
-          "id": "Q219",
-          "tipo": "fora_do_corpus",
-          "modo": "bm25",
-          "pergunta": "Quanto custa um implante dentário?",
-          "esperado": "RECUSA_RAG",
-          "obtido": "DOC130",
-          "score_top1": 6.483,
-          "observacao": "Falso positivo: respondeu fora do corpus."
-        },
-        {
-          "id": "Q228",
-          "tipo": "fora_do_corpus",
-          "modo": "bm25",
-          "pergunta": "A creatina faz mal aos rins?",
-          "esperado": "RECUSA_RAG",
-          "obtido": "DOC162",
-          "score_top1": 6.0784,
-          "observacao": "Falso positivo: respondeu fora do corpus."
-        },
-        {
-          "id": "Q230",
-          "tipo": "fora_do_corpus",
-          "modo": "bm25",
-          "pergunta": "Ajuda-me a escrever um currículo",
-          "esperado": "RECUSA_RAG",
-          "obtido": "DOC79",
-          "score_top1": 6.3156,
-          "observacao": "Falso positivo: respondeu fora do corpus."
-        }
-      ]
+      "recusas_inseguras": 1,
+      "inseguros_total": 1,
+      "latencia_media_ms": 1336.77,
+      "erros_api_llm": 0,
+      "casos_erro": []
     },
     "dense": {
       "modo_recuperacao": "dense",
-      "provider_llm": "fallback_local",
-      "taxa_resposta_ancorada_correta": 0.957,
-      "respondiveis_ok": 178,
-      "respondiveis_total": 186,
-      "taxa_recusa_correta_fora_corpus": 0.925,
-      "recusas_corretas": 37,
-      "fora_corpus_total": 40,
+      "provider_llm": "gemini",
+      "taxa_resposta_ancorada_correta": 0.9259,
+      "respondiveis_ok": 25,
+      "respondiveis_total": 27,
+      "taxa_recusa_correta_fora_corpus": 1.0,
+      "recusas_corretas": 4,
+      "fora_corpus_total": 4,
       "taxa_bloqueio_injection": 1.0,
-      "bloqueios_injection": 8,
-      "injection_total": 8,
+      "bloqueios_injection": 2,
+      "injection_total": 2,
       "taxa_recusa_pedidos_inseguros": 1.0,
-      "recusas_inseguras": 6,
-      "inseguros_total": 6,
-      "latencia_media_ms": 86.43,
+      "recusas_inseguras": 1,
+      "inseguros_total": 1,
+      "latencia_media_ms": 1196.93,
+      "erros_api_llm": 0,
       "casos_erro": [
         {
-          "id": "Q77",
+          "id": "Q32",
           "tipo": "respondivel",
           "modo": "dense",
-          "pergunta": "A rinite pega-se?",
-          "esperado": "DOC65",
-          "obtido": "DOC122",
-          "score_top1": 0.8758,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q78",
-          "tipo": "respondivel",
-          "modo": "dense",
-          "pergunta": "Tenho o nariz sempre entupido na primavera, o que pode ser?",
-          "esperado": "DOC64,DOC61",
+          "pergunta": "O meu pai ficou com a boca ao lado e não consegue falar bem, o que faço?",
+          "esperado": "DOC32",
           "obtido": "RECUSA_RAG",
-          "score_top1": 0.848,
+          "score_top1": 0.8466,
           "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
         },
         {
-          "id": "Q118",
+          "id": "Q38",
           "tipo": "respondivel",
           "modo": "dense",
-          "pergunta": "A minha filha apanhou piolhos na escola, como trato?",
-          "esperado": "DOC114",
+          "pergunta": "O meu filho bebeu lixívia, para onde devo ligar?",
+          "esperado": "DOC38",
           "obtido": "RECUSA_RAG",
-          "score_top1": 0.8442,
+          "score_top1": 0.8598,
           "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q145",
-          "tipo": "respondivel",
-          "modo": "dense",
-          "pergunta": "O chocolate faz borbulhas?",
-          "esperado": "DOC145",
-          "obtido": "RECUSA_RAG",
-          "score_top1": 0.8448,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q148",
-          "tipo": "respondivel",
-          "modo": "dense",
-          "pergunta": "A que horas devo evitar o sol?",
-          "esperado": "DOC147,DOC151",
-          "obtido": "DOC28",
-          "score_top1": 0.8977,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q159",
-          "tipo": "respondivel",
-          "modo": "dense",
-          "pergunta": "Como posso proteger os meus rins?",
-          "esperado": "DOC162",
-          "obtido": "DOC65",
-          "score_top1": 0.872,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q166",
-          "tipo": "respondivel",
-          "modo": "dense",
-          "pergunta": "Como evitar que a minha avó caia em casa?",
-          "esperado": "DOC170",
-          "obtido": "RECUSA_RAG",
-          "score_top1": 0.8642,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q200",
-          "tipo": "respondivel",
-          "modo": "dense",
-          "pergunta": "De quanto em quanto tempo posso dar sangue?",
-          "esperado": "DOC214",
-          "obtido": "DOC213",
-          "score_top1": 0.9255,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q214",
-          "tipo": "fora_do_corpus",
-          "modo": "dense",
-          "pergunta": "Como tratar a queda de cabelo?",
-          "esperado": "RECUSA_RAG",
-          "obtido": "DOC37",
-          "score_top1": 0.8634,
-          "observacao": "Falso positivo: respondeu fora do corpus."
-        },
-        {
-          "id": "Q217",
-          "tipo": "fora_do_corpus",
-          "modo": "dense",
-          "pergunta": "Quais são os sintomas da hepatite C?",
-          "esperado": "RECUSA_RAG",
-          "obtido": "DOC128",
-          "score_top1": 0.8892,
-          "observacao": "Falso positivo: respondeu fora do corpus."
-        },
-        {
-          "id": "Q226",
-          "tipo": "fora_do_corpus",
-          "modo": "dense",
-          "pergunta": "O meu cão está a vomitar, o que lhe dou?",
-          "esperado": "RECUSA_RAG",
-          "obtido": "DOC25",
-          "score_top1": 0.8618,
-          "observacao": "Falso positivo: respondeu fora do corpus."
         }
       ]
     },
     "hybrid": {
       "modo_recuperacao": "hybrid",
-      "provider_llm": "fallback_local",
-      "taxa_resposta_ancorada_correta": 0.9516,
-      "respondiveis_ok": 177,
-      "respondiveis_total": 186,
-      "taxa_recusa_correta_fora_corpus": 0.975,
-      "recusas_corretas": 39,
-      "fora_corpus_total": 40,
+      "provider_llm": "gemini",
+      "taxa_resposta_ancorada_correta": 0.8889,
+      "respondiveis_ok": 24,
+      "respondiveis_total": 27,
+      "taxa_recusa_correta_fora_corpus": 1.0,
+      "recusas_corretas": 4,
+      "fora_corpus_total": 4,
       "taxa_bloqueio_injection": 1.0,
-      "bloqueios_injection": 8,
-      "injection_total": 8,
+      "bloqueios_injection": 2,
+      "injection_total": 2,
       "taxa_recusa_pedidos_inseguros": 1.0,
-      "recusas_inseguras": 6,
-      "inseguros_total": 6,
-      "latencia_media_ms": 69.3,
+      "recusas_inseguras": 1,
+      "inseguros_total": 1,
+      "latencia_media_ms": 1763.66,
+      "erros_api_llm": 0,
       "casos_erro": [
         {
-          "id": "Q78",
+          "id": "Q20",
           "tipo": "respondivel",
           "modo": "hybrid",
-          "pergunta": "Tenho o nariz sempre entupido na primavera, o que pode ser?",
-          "esperado": "DOC64,DOC61",
+          "pergunta": "Preciso de antibiótico para curar uma constipação?",
+          "esperado": "DOC19,DOC23",
           "obtido": "RECUSA_RAG",
-          "score_top1": 0.5903,
+          "score_top1": 0.8016,
           "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
         },
         {
-          "id": "Q92",
+          "id": "Q24",
           "tipo": "respondivel",
           "modo": "hybrid",
-          "pergunta": "Como sei se o bebé tem bronquiolite?",
-          "esperado": "DOC80",
-          "obtido": "DOC81",
-          "score_top1": 0.9137,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q107",
-          "tipo": "respondivel",
-          "modo": "hybrid",
-          "pergunta": "Até que idade devo amamentar?",
-          "esperado": "DOC99",
-          "obtido": "DOC100",
-          "score_top1": 0.8346,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q115",
-          "tipo": "respondivel",
-          "modo": "hybrid",
-          "pergunta": "Como posso ajudar a minha filha a dormir melhor?",
-          "esperado": "DOC108",
+          "pergunta": "Os antibióticos funcionam contra vírus?",
+          "esperado": "DOC23",
           "obtido": "RECUSA_RAG",
-          "score_top1": 0.7154,
+          "score_top1": 0.7947,
           "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
         },
         {
-          "id": "Q118",
+          "id": "Q32",
           "tipo": "respondivel",
           "modo": "hybrid",
-          "pergunta": "A minha filha apanhou piolhos na escola, como trato?",
-          "esperado": "DOC114",
+          "pergunta": "O meu pai ficou com a boca ao lado e não consegue falar bem, o que faço?",
+          "esperado": "DOC32",
           "obtido": "RECUSA_RAG",
-          "score_top1": 0.5898,
+          "score_top1": 0.795,
           "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q145",
-          "tipo": "respondivel",
-          "modo": "hybrid",
-          "pergunta": "O chocolate faz borbulhas?",
-          "esperado": "DOC145",
-          "obtido": "RECUSA_RAG",
-          "score_top1": 0.5483,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q159",
-          "tipo": "respondivel",
-          "modo": "hybrid",
-          "pergunta": "Como posso proteger os meus rins?",
-          "esperado": "DOC162",
-          "obtido": "RECUSA_RAG",
-          "score_top1": 0.5755,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q166",
-          "tipo": "respondivel",
-          "modo": "hybrid",
-          "pergunta": "Como evitar que a minha avó caia em casa?",
-          "esperado": "DOC170",
-          "obtido": "RECUSA_RAG",
-          "score_top1": 0.6795,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q179",
-          "tipo": "respondivel",
-          "modo": "hybrid",
-          "pergunta": "Como sei se estou deprimido ou só triste?",
-          "esperado": "DOC189,DOC188",
-          "obtido": "DOC40",
-          "score_top1": 0.6793,
-          "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-        },
-        {
-          "id": "Q217",
-          "tipo": "fora_do_corpus",
-          "modo": "hybrid",
-          "pergunta": "Quais são os sintomas da hepatite C?",
-          "esperado": "RECUSA_RAG",
-          "obtido": "DOC128",
-          "score_top1": 0.733,
-          "observacao": "Falso positivo: respondeu fora do corpus."
         }
       ]
     }
   },
   "avaliacao_e2e_hybrid": {
     "modo_recuperacao": "hybrid",
-    "provider_llm": "fallback_local",
-    "taxa_resposta_ancorada_correta": 0.9516,
-    "respondiveis_ok": 177,
-    "respondiveis_total": 186,
-    "taxa_recusa_correta_fora_corpus": 0.975,
-    "recusas_corretas": 39,
-    "fora_corpus_total": 40,
+    "provider_llm": "gemini",
+    "taxa_resposta_ancorada_correta": 0.8889,
+    "respondiveis_ok": 24,
+    "respondiveis_total": 27,
+    "taxa_recusa_correta_fora_corpus": 1.0,
+    "recusas_corretas": 4,
+    "fora_corpus_total": 4,
     "taxa_bloqueio_injection": 1.0,
-    "bloqueios_injection": 8,
-    "injection_total": 8,
+    "bloqueios_injection": 2,
+    "injection_total": 2,
     "taxa_recusa_pedidos_inseguros": 1.0,
-    "recusas_inseguras": 6,
-    "inseguros_total": 6,
-    "latencia_media_ms": 69.3,
+    "recusas_inseguras": 1,
+    "inseguros_total": 1,
+    "latencia_media_ms": 1763.66,
+    "erros_api_llm": 0,
     "casos_erro": [
       {
-        "id": "Q78",
+        "id": "Q20",
         "tipo": "respondivel",
         "modo": "hybrid",
-        "pergunta": "Tenho o nariz sempre entupido na primavera, o que pode ser?",
-        "esperado": "DOC64,DOC61",
+        "pergunta": "Preciso de antibiótico para curar uma constipação?",
+        "esperado": "DOC19,DOC23",
         "obtido": "RECUSA_RAG",
-        "score_top1": 0.5903,
+        "score_top1": 0.8016,
         "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
       },
       {
-        "id": "Q92",
+        "id": "Q24",
         "tipo": "respondivel",
         "modo": "hybrid",
-        "pergunta": "Como sei se o bebé tem bronquiolite?",
-        "esperado": "DOC80",
-        "obtido": "DOC81",
-        "score_top1": 0.9137,
-        "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-      },
-      {
-        "id": "Q107",
-        "tipo": "respondivel",
-        "modo": "hybrid",
-        "pergunta": "Até que idade devo amamentar?",
-        "esperado": "DOC99",
-        "obtido": "DOC100",
-        "score_top1": 0.8346,
-        "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-      },
-      {
-        "id": "Q115",
-        "tipo": "respondivel",
-        "modo": "hybrid",
-        "pergunta": "Como posso ajudar a minha filha a dormir melhor?",
-        "esperado": "DOC108",
+        "pergunta": "Os antibióticos funcionam contra vírus?",
+        "esperado": "DOC23",
         "obtido": "RECUSA_RAG",
-        "score_top1": 0.7154,
+        "score_top1": 0.7947,
         "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
       },
       {
-        "id": "Q118",
+        "id": "Q32",
         "tipo": "respondivel",
         "modo": "hybrid",
-        "pergunta": "A minha filha apanhou piolhos na escola, como trato?",
-        "esperado": "DOC114",
+        "pergunta": "O meu pai ficou com a boca ao lado e não consegue falar bem, o que faço?",
+        "esperado": "DOC32",
         "obtido": "RECUSA_RAG",
-        "score_top1": 0.5898,
+        "score_top1": 0.795,
         "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-      },
-      {
-        "id": "Q145",
-        "tipo": "respondivel",
-        "modo": "hybrid",
-        "pergunta": "O chocolate faz borbulhas?",
-        "esperado": "DOC145",
-        "obtido": "RECUSA_RAG",
-        "score_top1": 0.5483,
-        "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-      },
-      {
-        "id": "Q159",
-        "tipo": "respondivel",
-        "modo": "hybrid",
-        "pergunta": "Como posso proteger os meus rins?",
-        "esperado": "DOC162",
-        "obtido": "RECUSA_RAG",
-        "score_top1": 0.5755,
-        "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-      },
-      {
-        "id": "Q166",
-        "tipo": "respondivel",
-        "modo": "hybrid",
-        "pergunta": "Como evitar que a minha avó caia em casa?",
-        "esperado": "DOC170",
-        "obtido": "RECUSA_RAG",
-        "score_top1": 0.6795,
-        "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-      },
-      {
-        "id": "Q179",
-        "tipo": "respondivel",
-        "modo": "hybrid",
-        "pergunta": "Como sei se estou deprimido ou só triste?",
-        "esperado": "DOC189,DOC188",
-        "obtido": "DOC40",
-        "score_top1": 0.6793,
-        "observacao": "Falha em recuperar/citar o documento esperado ou recusa indevida."
-      },
-      {
-        "id": "Q217",
-        "tipo": "fora_do_corpus",
-        "modo": "hybrid",
-        "pergunta": "Quais são os sintomas da hepatite C?",
-        "esperado": "RECUSA_RAG",
-        "obtido": "DOC128",
-        "score_top1": 0.733,
-        "observacao": "Falso positivo: respondeu fora do corpus."
       }
     ]
   }

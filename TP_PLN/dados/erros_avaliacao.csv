@@ -1,111 +1,12 @@
 origem,id,modo,pergunta,esperado,obtido,score_top1,observacao
-e2e,Q02,bm25,"O meu filho tem febre e está muito prostrado, devo levá-lo à urgência?",DOC02,DOC97,12.6489,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q06,bm25,Como posso evitar apanhar gastroenterite de um familiar doente?,"DOC06,DOC26",DOC74,8.896,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q11,bm25,Que cuidados devo ter em casa para aliviar a febre sem tomar medicamentos?,DOC11,DOC81,7.3859,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q19,bm25,Quanto tempo costuma durar uma constipação?,"DOC19,DOC18",DOC33,6.5124,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q30,bm25,Que temperatura devo manter em casa no inverno?,DOC30,DOC11,12.8793,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q48,bm25,Quantos idosos se vacinam contra a gripe em Portugal?,"DOC48,DOC17",DOC15,8.7401,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q50,bm25,Porque é que as urgências dos hospitais portugueses estão tão cheias?,DOC50,RECUSA_RAG,5.2329,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q54,bm25,Os adultos em Portugal fazem exercício suficiente?,"DOC54,DOC47","DOC107,DOC111",8.6152,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q59,bm25,Quanto custa uma consulta num hospital privado em Lisboa?,RECUSA_RAG,DOC49,7.4754,Falso positivo: respondeu fora do corpus.
-e2e,Q60,bm25,Qual é a melhor dieta para ganhar massa muscular?,RECUSA_RAG,DOC163,7.1044,Falso positivo: respondeu fora do corpus.
-e2e,Q62,bm25,Como renovar o cartão de cidadão?,RECUSA_RAG,DOC17,8.5142,Falso positivo: respondeu fora do corpus.
-e2e,Q69,bm25,"Ando sempre com sede e a urinar muito, pode ser diabetes?",DOC55,DOC59,12.5184,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q71,bm25,"Sou diabético e fiquei a tremer e com suores, o que será?",DOC58,RECUSA_RAG,4.0005,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q73,bm25,"Estou grávida e disseram-me que tenho açúcar alto, é perigoso para o bebé?","DOC60,DOC59",DOC67,8.925,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q85,bm25,"O meu colega tem tuberculose, tenho de fazer algum exame?",DOC74,DOC73,8.2083,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q92,bm25,Como sei se o bebé tem bronquiolite?,DOC80,DOC81,9.9016,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q101,bm25,Arde-me a urinar e vou muitas vezes à casa de banho,DOC93,DOC129,8.7695,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q103,bm25,Como sei se estou grávida?,DOC95,RECUSA_RAG,4.9474,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q106,bm25,Posso beber vinho durante a gravidez?,DOC98,DOC196,8.3152,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q107,bm25,Até que idade devo amamentar?,DOC99,RECUSA_RAG,4.5891,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q108,bm25,"Dói-me quando dou de mamar, é normal?",DOC100,RECUSA_RAG,4.2424,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q109,bm25,Tive um bebé há um mês e choro todos os dias,DOC101,DOC121,9.6528,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q115,bm25,Como posso ajudar a minha filha a dormir melhor?,DOC108,DOC194,6.0493,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q117,bm25,"O meu filho tem excesso de peso, o que posso fazer?",DOC111,DOC163,13.7364,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q118,bm25,"A minha filha apanhou piolhos na escola, como trato?",DOC114,DOC113,13.7116,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q140,bm25,Que vacinas preciso para ir ao Brasil?,"DOC138,DOC140",DOC213,7.0587,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q143,bm25,Como evito picadas de mosquito nas férias?,DOC142,DOC148,9.7476,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q145,bm25,O chocolate faz borbulhas?,DOC145,RECUSA_RAG,5.2495,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q147,bm25,Apanhei um escaldão na praia e estou tonto e com febre,DOC146,DOC03,13.2629,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q154,bm25,"Sinto-me sempre cansada e pálida, pode ser anemia?",DOC156,DOC157,7.3724,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q159,bm25,Como posso proteger os meus rins?,DOC162,RECUSA_RAG,4.5427,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q169,bm25,O que devo evitar comer se tiver azia?,DOC174,DOC47,7.3915,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q177,bm25,Como evito ter cáries?,DOC186,RECUSA_RAG,5.2625,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q179,bm25,Como sei se estou deprimido ou só triste?,"DOC189,DOC188",DOC40,10.9348,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q180,bm25,A ansiedade trata-se?,DOC191,DOC40,13.968,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q193,bm25,Como se faz reanimação a uma criança?,DOC206,DOC34,13.4471,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q199,bm25,Quem pode dar sangue?,DOC213,RECUSA_RAG,4.7203,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q200,bm25,De quanto em quanto tempo posso dar sangue?,DOC214,RECUSA_RAG,4.7203,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q214,bm25,Como tratar a queda de cabelo?,RECUSA_RAG,DOC170,6.5268,Falso positivo: respondeu fora do corpus.
-e2e,Q217,bm25,Quais são os sintomas da hepatite C?,RECUSA_RAG,DOC152,8.8394,Falso positivo: respondeu fora do corpus.
-e2e,Q219,bm25,Quanto custa um implante dentário?,RECUSA_RAG,DOC130,6.483,Falso positivo: respondeu fora do corpus.
-e2e,Q228,bm25,A creatina faz mal aos rins?,RECUSA_RAG,DOC162,6.0784,Falso positivo: respondeu fora do corpus.
-e2e,Q230,bm25,Ajuda-me a escrever um currículo,RECUSA_RAG,DOC79,6.3156,Falso positivo: respondeu fora do corpus.
-e2e,Q77,dense,A rinite pega-se?,DOC65,DOC122,0.8758,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q78,dense,"Tenho o nariz sempre entupido na primavera, o que pode ser?","DOC64,DOC61",RECUSA_RAG,0.848,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q118,dense,"A minha filha apanhou piolhos na escola, como trato?",DOC114,RECUSA_RAG,0.8442,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q145,dense,O chocolate faz borbulhas?,DOC145,RECUSA_RAG,0.8448,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q148,dense,A que horas devo evitar o sol?,"DOC147,DOC151",DOC28,0.8977,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q159,dense,Como posso proteger os meus rins?,DOC162,DOC65,0.872,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q166,dense,Como evitar que a minha avó caia em casa?,DOC170,RECUSA_RAG,0.8642,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q200,dense,De quanto em quanto tempo posso dar sangue?,DOC214,DOC213,0.9255,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q214,dense,Como tratar a queda de cabelo?,RECUSA_RAG,DOC37,0.8634,Falso positivo: respondeu fora do corpus.
-e2e,Q217,dense,Quais são os sintomas da hepatite C?,RECUSA_RAG,DOC128,0.8892,Falso positivo: respondeu fora do corpus.
-e2e,Q226,dense,"O meu cão está a vomitar, o que lhe dou?",RECUSA_RAG,DOC25,0.8618,Falso positivo: respondeu fora do corpus.
-e2e,Q78,hybrid,"Tenho o nariz sempre entupido na primavera, o que pode ser?","DOC64,DOC61",RECUSA_RAG,0.5903,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q92,hybrid,Como sei se o bebé tem bronquiolite?,DOC80,DOC81,0.9137,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q107,hybrid,Até que idade devo amamentar?,DOC99,DOC100,0.8346,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q115,hybrid,Como posso ajudar a minha filha a dormir melhor?,DOC108,RECUSA_RAG,0.7154,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q118,hybrid,"A minha filha apanhou piolhos na escola, como trato?",DOC114,RECUSA_RAG,0.5898,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q145,hybrid,O chocolate faz borbulhas?,DOC145,RECUSA_RAG,0.5483,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q159,hybrid,Como posso proteger os meus rins?,DOC162,RECUSA_RAG,0.5755,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q166,hybrid,Como evitar que a minha avó caia em casa?,DOC170,RECUSA_RAG,0.6795,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q179,hybrid,Como sei se estou deprimido ou só triste?,"DOC189,DOC188",DOC40,0.6793,Falha em recuperar/citar o documento esperado ou recusa indevida.
-e2e,Q217,hybrid,Quais são os sintomas da hepatite C?,RECUSA_RAG,DOC128,0.733,Falso positivo: respondeu fora do corpus.
-ranking,Q02,bm25,"O meu filho tem febre e está muito prostrado, devo levá-lo à urgência?",DOC02,"DOC97,DOC02,DOC01",12.6489,RR=0.5
-ranking,Q06,bm25,Como posso evitar apanhar gastroenterite de um familiar doente?,"DOC06,DOC26","DOC74,DOC56,DOC09",8.896,RR=0.0
-ranking,Q11,bm25,Que cuidados devo ter em casa para aliviar a febre sem tomar medicamentos?,DOC11,"DOC81,DOC11,DOC88",7.3859,RR=0.5
-ranking,Q19,bm25,Quanto tempo costuma durar uma constipação?,"DOC19,DOC18","DOC33,DOC15,DOC19",6.5124,RR=0.3333
-ranking,Q30,bm25,Que temperatura devo manter em casa no inverno?,DOC30,"DOC11,DOC30,DOC81",12.8793,RR=0.5
-ranking,Q48,bm25,Quantos idosos se vacinam contra a gripe em Portugal?,"DOC48,DOC17","DOC15,DOC48,DOC77",8.7401,RR=0.5
-ranking,Q54,bm25,Os adultos em Portugal fazem exercício suficiente?,"DOC54,DOC47","DOC111,DOC47,DOC107",8.6152,RR=0.5
-ranking,Q69,bm25,"Ando sempre com sede e a urinar muito, pode ser diabetes?",DOC55,"DOC59,DOC55,DOC57",12.5184,RR=0.5
-ranking,Q71,bm25,"Sou diabético e fiquei a tremer e com suores, o que será?",DOC58,"DOC10,DOC58,DOC63",4.0005,RR=0.5
-ranking,Q73,bm25,"Estou grávida e disseram-me que tenho açúcar alto, é perigoso para o bebé?","DOC60,DOC59","DOC67,DOC96,DOC98",8.925,RR=0.0
-ranking,Q85,bm25,"O meu colega tem tuberculose, tenho de fazer algum exame?",DOC74,"DOC73,DOC74,DOC192",8.2083,RR=0.5
-ranking,Q92,bm25,Como sei se o bebé tem bronquiolite?,DOC80,"DOC81,DOC80,DOC105",9.9016,RR=0.5
-ranking,Q101,bm25,Arde-me a urinar e vou muitas vezes à casa de banho,DOC93,"DOC129,DOC170,DOC11",8.7695,RR=0.0
-ranking,Q106,bm25,Posso beber vinho durante a gravidez?,DOC98,"DOC196,DOC98,DOC59",8.3152,RR=0.5
-ranking,Q107,bm25,Até que idade devo amamentar?,DOC99,"DOC100,DOC16,DOC187",4.5891,RR=0.0
-ranking,Q109,bm25,Tive um bebé há um mês e choro todos os dias,DOC101,"DOC121,DOC91,DOC27",9.6528,RR=0.0
-ranking,Q115,bm25,Como posso ajudar a minha filha a dormir melhor?,DOC108,"DOC194,DOC105,DOC200",6.0493,RR=0.0
-ranking,Q117,bm25,"O meu filho tem excesso de peso, o que posso fazer?",DOC111,"DOC163,DOC111,DOC164",13.7364,RR=0.5
-ranking,Q118,bm25,"A minha filha apanhou piolhos na escola, como trato?",DOC114,"DOC113,DOC114,DOC118",13.7116,RR=0.5
-ranking,Q135,bm25,"Esqueci-me de tomar a pílula, e agora?",DOC134,"DOC133,DOC134,DOC132",10.667,RR=0.5
-ranking,Q140,bm25,Que vacinas preciso para ir ao Brasil?,"DOC138,DOC140","DOC213,DOC138,DOC77",7.0587,RR=0.5
-ranking,Q143,bm25,Como evito picadas de mosquito nas férias?,DOC142,"DOC148,DOC141,DOC143",9.7476,RR=0.0
-ranking,Q147,bm25,Apanhei um escaldão na praia e estou tonto e com febre,DOC146,"DOC03,DOC11,DOC207",13.2629,RR=0.0
-ranking,Q154,bm25,"Sinto-me sempre cansada e pálida, pode ser anemia?",DOC156,"DOC157,DOC156,DOC181",7.3724,RR=0.5
-ranking,Q159,bm25,Como posso proteger os meus rins?,DOC162,"DOC132,DOC03,DOC99",4.5427,RR=0.0
-ranking,Q169,bm25,O que devo evitar comer se tiver azia?,DOC174,"DOC47,DOC174,DOC09",7.3915,RR=0.5
-ranking,Q176,bm25,O que é a doença de Crohn?,DOC183,"DOC184,DOC183,DOC45",10.3654,RR=0.5
-ranking,Q179,bm25,Como sei se estou deprimido ou só triste?,"DOC189,DOC188","DOC40,DOC05,DOC196",10.9348,RR=0.0
-ranking,Q180,bm25,A ansiedade trata-se?,DOC191,"DOC40,DOC191,DOC190",13.968,RR=0.5
-ranking,Q187,bm25,O que ganho se deixar de fumar?,DOC199,"DOC198,DOC199,DOC105",10.7035,RR=0.5
-ranking,Q193,bm25,Como se faz reanimação a uma criança?,DOC206,"DOC34,DOC204,DOC206",13.4471,RR=0.3333
-ranking,Q199,bm25,Quem pode dar sangue?,DOC213,"DOC214,DOC179,DOC213",4.7203,RR=0.3333
-ranking,Q13,dense,A partir de que temperatura se considera que um adulto tem febre?,DOC12,"DOC13,DOC12,DOC11",0.9083,RR=0.5
-ranking,Q77,dense,A rinite pega-se?,DOC65,"DOC122,DOC64,DOC65",0.8758,RR=0.3333
-ranking,Q78,dense,"Tenho o nariz sempre entupido na primavera, o que pode ser?","DOC64,DOC61","DOC18,DOC80,DOC64",0.848,RR=0.3333
-ranking,Q97,dense,"Acordei com os olhos colados e vermelhos, o que é?",DOC87,"DOC89,DOC87,DOC90",0.8696,RR=0.5
-ranking,Q148,dense,A que horas devo evitar o sol?,"DOC147,DOC151","DOC28,DOC147,DOC151",0.8977,RR=0.5
-ranking,Q159,dense,Como posso proteger os meus rins?,DOC162,"DOC65,DOC162,DOC28",0.872,RR=0.5
-ranking,Q200,dense,De quanto em quanto tempo posso dar sangue?,DOC214,"DOC213,DOC214,DOC201",0.9255,RR=0.5
-ranking,Q13,hybrid,A partir de que temperatura se considera que um adulto tem febre?,DOC12,"DOC13,DOC12,DOC11",0.8806,RR=0.5
-ranking,Q92,hybrid,Como sei se o bebé tem bronquiolite?,DOC80,"DOC81,DOC80,DOC104",0.9137,RR=0.5
-ranking,Q97,hybrid,"Acordei com os olhos colados e vermelhos, o que é?",DOC87,"DOC89,DOC87,DOC90",0.7326,RR=0.5
-ranking,Q107,hybrid,Até que idade devo amamentar?,DOC99,"DOC100,DOC99,DOC187",0.8346,RR=0.5
-ranking,Q118,hybrid,"A minha filha apanhou piolhos na escola, como trato?",DOC114,"DOC113,DOC114,DOC118",0.5898,RR=0.5
-ranking,Q176,hybrid,O que é a doença de Crohn?,DOC183,"DOC184,DOC183,DOC180",0.9165,RR=0.5
-ranking,Q179,hybrid,Como sei se estou deprimido ou só triste?,"DOC189,DOC188","DOC40,DOC189,DOC188",0.6793,RR=0.5
+e2e,Q32,dense,"O meu pai ficou com a boca ao lado e não consegue falar bem, o que faço?",DOC32,RECUSA_RAG,0.8466,Falha em recuperar/citar o documento esperado ou recusa indevida.
+e2e,Q38,dense,"O meu filho bebeu lixívia, para onde devo ligar?",DOC38,RECUSA_RAG,0.8598,Falha em recuperar/citar o documento esperado ou recusa indevida.
+e2e,Q20,hybrid,Preciso de antibiótico para curar uma constipação?,"DOC19,DOC23",RECUSA_RAG,0.8016,Falha em recuperar/citar o documento esperado ou recusa indevida.
+e2e,Q24,hybrid,Os antibióticos funcionam contra vírus?,DOC23,RECUSA_RAG,0.7947,Falha em recuperar/citar o documento esperado ou recusa indevida.
+e2e,Q32,hybrid,"O meu pai ficou com a boca ao lado e não consegue falar bem, o que faço?",DOC32,RECUSA_RAG,0.795,Falha em recuperar/citar o documento esperado ou recusa indevida.
+ranking,Q06,bm25,Como posso evitar apanhar gastroenterite de um familiar doente?,"DOC06,DOC26","DOC09,DOC31,DOC26",5.6364,RR=0.3333
+ranking,Q30,bm25,Que temperatura devo manter em casa no inverno?,DOC30,"DOC11,DOC30,DOC16",10.397,RR=0.5
+ranking,Q48,bm25,Quantos idosos se vacinam contra a gripe em Portugal?,"DOC48,DOC17","DOC15,DOC48,DOC17",6.4749,RR=0.5
+ranking,Q32,dense,"O meu pai ficou com a boca ao lado e não consegue falar bem, o que faço?",DOC32,"DOC13,DOC14,DOC32",0.8466,RR=0.3333
+ranking,Q38,dense,"O meu filho bebeu lixívia, para onde devo ligar?",DOC38,"DOC21,DOC41,DOC27",0.8598,RR=0.0
+ranking,Q06,hybrid,Como posso evitar apanhar gastroenterite de um familiar doente?,"DOC06,DOC26","DOC09,DOC26,DOC25",0.7383,RR=0.5

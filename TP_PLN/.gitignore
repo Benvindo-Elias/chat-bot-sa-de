@@ -17,6 +17,3 @@ __pycache__/
 # Modelos / caches locais
 .cache/
 *.log
-
-# Opiniões dos utilizadores (perguntas sobre saúde: ficam só no computador)
-dados/opinioes_utilizadores.jsonl

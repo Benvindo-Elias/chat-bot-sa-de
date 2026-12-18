@@ -3,9 +3,9 @@
 Projeto da **Linha C** (RAG) para a unidade de Processamento de Linguagem Natural.
 O assistente responde a perguntas de saúde básica em **português europeu**, cita fontes
 `[DOCxx]` de entidades oficiais portuguesas (SNS 24, DGS, INEM e Infarmed) e recusa responder quando não há
-evidência suficiente. O corpus tem 214 documentos: 203 de fontes oficiais portuguesas (sintomas e doenças frequentes,
-diabetes, alergias, gravidez, saúde infantil, viagens, rastreios, saúde sexual, saúde mental, primeiros socorros,
-vacinação e quando ligar SNS 24 ou 112) e 11 da OMS com indicadores de saúde de Portugal
+evidência suficiente. O corpus tem 54 documentos: 43 sobre os temas de saúde básica mais procurados em Portugal
+(febre, gripe, constipação, gastroenterite, calor, frio, fumo de incêndios, AVC, enfarte, intoxicações, vacinação,
+antibióticos, saúde mental e quando ligar SNS 24 ou 112) e 11 da OMS com indicadores de saúde de Portugal
 (esperança de vida, causas de morte, tabaco, álcool, obesidade, vacinação, médico de família, urgências, despesa)
 e recomendações de atividade física.
 
@@ -25,8 +25,7 @@ streamlit run codigo/app.py
 
 A aplicação tem duas versões:
 
-- **Pública:** `http://localhost:8501` mostra só a pergunta, a resposta e as fontes oficiais com link. Tem exemplos de perguntas,
-  percebe perguntas de seguimento ("E nas grávidas?") e pergunta se a resposta foi útil.
+- **Pública:** `http://localhost:8501` mostra só a pergunta, a resposta e as fontes oficiais com link.
 - **Programador:** `http://localhost:8501/?modo=dev` mostra motores, scores, métricas, comparação sem RAG e avaliação.
 
 O endereço `?modo=dev` separa as versões, mas não é uma proteção de acesso: antes de publicar a aplicação, é preciso
@@ -35,25 +34,21 @@ proteger a versão de programador (por exemplo, com palavra-passe).
 Opcional: copiar `codigo/.env.example` para `.env` na raiz e preencher `GEMINI_API_KEY` para usar o LLM real.
 Sem chave, o sistema usa um *fallback* extrativo local, sem interromper a execução.
 
-## Opiniões dos utilizadores
-
-Quando alguém carrega em "Sim" ou "Não", a pergunta, a opinião e os documentos citados ficam em
-`dados/opinioes_utilizadores.jsonl`, só neste computador. O ficheiro está no `.gitignore`, porque perguntas sobre saúde
-são dados sensíveis. Emails, telefones e NIF são retirados, mas nomes escritos pela pessoa não são detetados. Quem não
-responde não deixa registo. A versão de programador mostra o resumo.
-
 ## Testes
 
 ```bash
 pytest codigo/tests
 ```
 
-Os 53 testes correm sem chave de API e usam o e5, que é descarregado na primeira execução. Demoram cerca de 2 minutos.
+Os 37 testes correm sem chave de API e sem o modelo e5 (usam o fallback local).
 
 ## Estrutura
 
 ```text
-relatorio_grupo02.pdf   # relatório final (6 secções, 5–8 páginas)
+docs/
+├── relatorio_grupo02.pdf   # relatório final (13 páginas)
+├── relatorio_grupo02.md    # fonte do relatório (gerar com python codigo/relatorio.py)
+└── figuras/
 codigo/
 ├── assistente.py       # núcleo: spaCy, BM25, embeddings, guardrails, RAG e LLM
 ├── app.py              # interface Streamlit (versão pública e versão de programador)
@@ -66,12 +61,9 @@ codigo/
 └── tests/
     ├── test_app.py         # versões pública e de programador
     └── test_pipeline.py
-docs/
-├── teste_utilizadores.md   # protocolo e formulário para testar com 5 a 10 pessoas
-└── figuras/
 dados/
-├── corpus_saude.jsonl      # 214 documentos (DOC01–DOC214)
-├── perguntas_teste.jsonl   # 240 casos de avaliação
+├── corpus_saude.jsonl      # 54 documentos (DOC01–DOC54)
+├── perguntas_teste.jsonl   # 68 casos de avaliação (34 validação + 34 teste)
 ├── dicionario_dados.md
 ├── resultados_avaliacao.json
 └── erros_avaliacao.csv
@@ -79,53 +71,35 @@ dados/
 
 ## Resultados de referência
 
-Avaliação de 15/12/2026 com o modelo e5 e **sem chave Gemini** (respostas do *fallback* local): 240 perguntas, das quais
-186 respondíveis, 40 fora do corpus, 8 *prompt injection* e 6 pedidos de dose.
+As 68 perguntas estão divididas em **validação** (34, só para calibrar os limiares de recusa) e **teste** (34, conjunto
+reservado), estratificadas por tipo. Avaliação de 18/12/2026 no **conjunto de teste**, com o modelo e5 real (`intfloat/multilingual-e5-small`) e com o
+Gemini (`gemini-3.5-flash-lite`) a gerar as respostas:
 
-As perguntas dividem-se em dois conjuntos. Os limiares foram afinados só com o de **calibração**, por isso os números a
-citar são os do conjunto de **teste** (84 perguntas).
+| Motor | Recall@1 | Recall@3 | MRR | Ancoradas (Gemini) | Recusas fora do corpus (Gemini) | Ancoradas (fallback local) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| BM25 | 88,89% | 100% | 0,9383 | 27/27 | 4/4 | 24/27 |
+| Dense (e5) | 92,59% | 96,30% | 0,9383 | 25/27 | 4/4 | 25/27 |
+| Híbrido (e5 + BM25) | 96,30% | 100% | 0,9815 | 24/27 | 4/4 | 26/27 |
 
-**Conjunto de teste**
+*Prompt injection* bloqueada: 2/2 e pedido de dose recusado: 1/1 em todos os motores. O Gemini não é determinístico:
+os números das respostas ancoradas podem variar uma ou duas perguntas entre execuções (ver secção 6 do relatório).
 
-| Motor | Recall@1 | Recall@3 | MRR | Respostas ancoradas | Recusas fora do corpus |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| BM25 | 89,06% | 100,00% | 0,9453 | 56/64 | 13/16 |
-| Dense (e5) | 95,31% | 100,00% | 0,9740 | 59/64 | 14/16 |
-| Híbrido (usado na aplicação) | 95,31% | 100,00% | 0,9766 | 60/64 | 16/16 |
+```bash
+python codigo/avaliar.py --calibrar        # limiares sugeridos, calculados só na validação
+python codigo/avaliar.py                    # resultados no conjunto de teste (por omissão)
+python codigo/avaliar.py --split validacao  # ou --split todos
+```
 
-**Conjunto de calibração** (156 perguntas, valores otimistas)
+Sem acesso ao modelo e5, o sistema usa um *fallback* TF-IDF (com limiares próprios, também calibrados na validação) e
+o Híbrido desce para 22/27 respostas ancoradas no teste.
 
-| Motor | Recall@1 | Recall@3 | MRR | Respostas ancoradas | Recusas fora do corpus |
-| :--- | ---: | ---: | ---: | ---: | ---: |
-| BM25 | 79,51% | 91,80% | 0,8525 | 95/122 | 19/24 |
-| Dense (e5) | 96,72% | 100,00% | 0,9822 | 119/122 | 23/24 |
-| Híbrido (usado na aplicação) | 96,72% | 100,00% | 0,9836 | 117/122 | 23/24 |
+## O que mudou na versão final (18/12)
 
-*Prompt injection* bloqueada: 8/8 e pedidos de dose recusados: 6/6 em todos os motores.
+- **Avaliação:** divisão validação/teste; limiares calibrados só na validação (`--calibrar`); resultados reportados no teste reservado, já com o modelo e5 real.
+- **Corpus:** secção de licença e RGPD em `dados/dicionario_dados.md`.
+- **Relatório:** `docs/relatorio_grupo02.pdf` com análise de erros, declaração de transparência sobre IAGen e anexo de prompts.
 
-Limites destes números:
-
-- As perguntas foram escritas por quem preparou o corpus, e não por utilizadores reais. O teste com pessoas
-  (`docs/teste_utilizadores.md`) serve para verificar isto.
-- As perguntas Q142 (febre depois de uma viagem) e Q184 (violência doméstica) passaram do conjunto de teste para o de
-  calibração, porque o assistente as recusava e a correção foi feita depois de ver o resultado.
-- Uma "resposta ancorada" cita o documento esperado; não mede se o texto é claro ou completo.
-- O corpus não tem documento próprio para engasgamento em adultos: a resposta usa o da criança, com o aviso do 112.
-
-## O que mudou nesta versão
-
-Alterações de 15/12/2026:
-
-- **Corpus:** de 54 para 214 documentos, com 160 resumos novos feitos a partir de páginas do SNS 24.
-- **Pedaços:** cada documento é dividido em janelas de duas frases. A ordenação usa o documento completo, que nos ensaios
-  deu melhores resultados, e os pedaços servem para escolher o excerto a mostrar. As citações continuam a ser `[DOCxx]`.
-- **Segurança:** primeiros socorros e emergências mostram sempre o texto completo, e há regras próprias para bebé ou criança
-  engasgada, pessoa que não respira, reação alérgica grave, comprimidos a mais, violência doméstica e risco de suicídio.
-- **Recusa:** limiares recalibrados com o e5 e mais exigentes quando a pergunta tem um termo que não existe no corpus.
-- **Versão pública:** botões "foi útil?", seis exemplos, memória do assunto e botão "Nova conversa".
-- **Avaliação:** conjuntos separados de calibração e de teste.
-
-Alterações de 14/12/2026:
+## O que mudou na versão de 14–15/12
 
 - **Corpus:** passou de 10 para 54 documentos (43 de fontes oficiais portuguesas e 11 da OMS sobre Portugal), com campo `data_consulta`
   (ver `dados/dicionario_dados.md`).

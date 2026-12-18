@@ -1,19 +1,10 @@
-"""Interface Streamlit do assistente de saúde com RAG (PT-PT).
-
-Tem duas versões na mesma aplicação:
-- pública (página inicial): só a pergunta, a resposta e as fontes oficiais com link;
-- programador (``?modo=dev``): motores, scores, métricas, comparação sem RAG e avaliação.
-"""
 
 from __future__ import annotations
 
 import json
-import os
 import re
 import sys
-from datetime import datetime
 from pathlib import Path
-from typing import Any
 
 import pandas as pd
 import streamlit as st
@@ -21,13 +12,12 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from codigo.assistente import (  # noqa: E402
+from codigo.assistente import (
     CITATION_PATTERN,
     DISCLAIMER,
     AssistenteSaudeRAG,
     PipelineOutput,
     RetrievalResult,
-    anonimizar_pii,
     calcular_estatisticas_corpus,
     settings,
 )
@@ -44,56 +34,15 @@ EXEMPLOS_PUBLICOS = [
     "Posso dar aspirina a uma criança com febre?",
     "Como me devo proteger durante uma onda de calor?",
     "O meu filho bebeu lixívia, para onde devo ligar?",
-    "Quais são os sintomas da diabetes?",
-    "Quando devo marcar a consulta do viajante?",
-    "Quem pode dar sangue?",
 ]
-AVISO_OPINIAO = (
-    "Se responder, a sua opinião e a pergunta ficam guardadas só neste computador, para melhorar o assistente. "
-    "Não escreva nomes nem outros dados pessoais."
-)
 
 
-def caminho_opinioes() -> Path:
-    return Path(os.getenv("FEEDBACK_PATH") or ROOT / "dados" / "opinioes_utilizadores.jsonl")
-
-
-def ler_opinioes() -> list[dict[str, Any]]:
-    caminho = caminho_opinioes()
-    if not caminho.exists():
-        return []
-    return [json.loads(linha) for linha in caminho.read_text(encoding="utf-8").splitlines() if linha.strip()]
-
-
-def guardar_opiniao(item: dict[str, Any], util: bool) -> None:
-    """Regista a opinião num ficheiro local (fora do Git). Emails, telefones e NIF são retirados da pergunta."""
-    if item["util"] is not None:
-        return
-    item["util"] = util
-    registo = {
-        "data": datetime.now().isoformat(timespec="seconds"),
-        "util": util,
-        "pergunta": anonimizar_pii(item["pergunta"])[0],
-        "recusado": item["recusado"],
-        "documentos": [d.doc_id for d in item["fontes"]],
-    }
-    caminho = caminho_opinioes()
-    caminho.parent.mkdir(parents=True, exist_ok=True)
-    with caminho.open("a", encoding="utf-8") as f:
-        f.write(json.dumps(registo, ensure_ascii=False) + "\n")
-
-
-def nova_conversa() -> None:
-    st.session_state["historico_publico"] = []
-
-
-@st.cache_resource(show_spinner="A preparar o assistente. A primeira pergunta pode demorar cerca de um minuto…")
+@st.cache_resource
 def carregar() -> AssistenteSaudeRAG:
     return AssistenteSaudeRAG()
 
 
 def preparar_resposta_publica(out: PipelineOutput) -> tuple[str, list[RetrievalResult]]:
-    """Texto sem códigos internos e só as fontes citadas, numeradas pela ordem em que aparecem."""
     if out.bloqueado_entrada:
         return MENSAGEM_BLOQUEIO_PUBLICA, []
     texto = out.resposta_final.replace(DISCLAIMER, "")
@@ -122,52 +71,31 @@ def modo_publico() -> None:
     if not historico and not pergunta:
         exemplos = st.empty()
         with exemplos.container():
-            st.markdown("**Exemplos de perguntas**")
             for exemplo in EXEMPLOS_PUBLICOS:
                 if st.button(exemplo, width="stretch"):
                     pergunta = exemplo
         if pergunta:
             exemplos.empty()
 
-    for n, item in enumerate(historico):
-        mostrar_resposta_publica(n, item)
+    for item in historico:
+        mostrar_resposta_publica(*item)
 
     if pergunta and pergunta.strip():
         with st.spinner("A procurar nas fontes oficiais…"):
-            # Assunto da última resposta, para perceber perguntas como "E nas crianças?".
-            assunto = next((i["assunto"] for i in reversed(historico) if i["assunto"]), "")
-            out = carregar().responder(pergunta.strip(), assunto_anterior=assunto)
-        texto, fontes = preparar_resposta_publica(out)
-        item = {
-            "pergunta": pergunta.strip(), "texto": texto, "fontes": fontes, "recusado": out.recusado,
-            "assunto": out.assunto, "assunto_usado": out.assunto_usado, "util": None,
-        }
+            out = carregar().responder(pergunta.strip())
+        item = (pergunta.strip(), *preparar_resposta_publica(out))
         historico.append(item)
-        mostrar_resposta_publica(len(historico) - 1, item)
-
-    if historico:
-        st.caption(AVISO_OPINIAO)
-        st.button("Nova conversa", on_click=nova_conversa, key="nova_conversa")
+        mostrar_resposta_publica(*item)
 
 
-def mostrar_resposta_publica(n: int, item: dict[str, Any]) -> None:
-    fontes = item["fontes"]
+def mostrar_resposta_publica(pergunta: str, texto: str, fontes: list[RetrievalResult]) -> None:
     with st.chat_message("user"):
-        st.text(item["pergunta"])
+        st.text(pergunta)
     with st.chat_message("assistant"):
-        if item["assunto_usado"]:
-            st.caption(f"Entendi que continua a falar de: {item['assunto_usado']}")
-        st.markdown(item["texto"])
+        st.markdown(texto)
         if fontes:
             linhas = [f"{n}. [{d.titulo}]({d.url}) ({d.fonte})" for n, d in enumerate(fontes, 1)]
             st.markdown("**Fontes**\n\n" + "\n".join(linhas))
-        if item["util"] is None:
-            with st.container(horizontal=True, vertical_alignment="center"):
-                st.caption("Esta resposta foi útil?", width="content")
-                st.button("👍 Sim", key=f"util_sim_{n}", on_click=guardar_opiniao, args=(item, True))
-                st.button("👎 Não", key=f"util_nao_{n}", on_click=guardar_opiniao, args=(item, False))
-        else:
-            st.caption("Obrigado pela sua opinião.")
 
 
 def modo_programador() -> None:
@@ -270,8 +198,7 @@ def modo_programador() -> None:
             n_resp = dados.get("n_respondiveis") or next(iter(dados["metricas_recuperacao"].values()))["n_perguntas"]
             st.write(f"**Recuperação ({n_resp} perguntas respondíveis)**")
             st.dataframe(pd.DataFrame(dados["metricas_recuperacao"]).T, width="stretch")
-            st.caption("Os valores abaixo são do motor híbrido, só com as perguntas do conjunto de teste (não usadas para afinar).")
-            e2e = dados["por_conjunto"]["teste"]["e2e"]["hybrid"]
+            e2e = dados["avaliacao_e2e"]["hybrid"]
             c1, c2, c3, c4 = st.columns(4)
             c1.metric("Respostas ancoradas", f"{e2e['taxa_resposta_ancorada_correta']:.1%}")
             c2.metric("Recusa fora do corpus", f"{e2e['taxa_recusa_correta_fora_corpus']:.1%}")
@@ -279,15 +206,6 @@ def modo_programador() -> None:
             c4.metric("Recusa de doses", f"{e2e.get('taxa_recusa_pedidos_inseguros', 0):.1%}")
         else:
             st.info("Corre `python codigo/avaliar.py` para gerar as métricas.")
-
-        st.divider()
-        st.subheader("Opiniões dos utilizadores")
-        opinioes = ler_opinioes()
-        if opinioes:
-            st.metric("Respostas úteis", f"{sum(o['util'] for o in opinioes)} de {len(opinioes)}")
-            st.dataframe(pd.DataFrame(opinioes), hide_index=True, width="stretch")
-        else:
-            st.info("Ainda não há opiniões registadas.")
 
 
 def main() -> None:

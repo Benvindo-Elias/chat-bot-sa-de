@@ -1,4 +1,3 @@
-"""Gera figuras e a versão HTML/Word do relatório do Grupo 02."""
 
 from __future__ import annotations
 
@@ -17,7 +16,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from codigo.assistente import carregar_jsonl, get_nlp, settings  # noqa: E402
+from codigo.assistente import carregar_jsonl, get_nlp, settings
 
 DOCS = ROOT / "docs"
 FIGURAS = DOCS / "figuras"
@@ -87,7 +86,7 @@ def fig_metricas(dados: dict) -> Path:
 
 def fig_temas(dados: dict) -> Path:
     itens = sorted(dados["estatisticas_corpus"]["distribuicao_temas"].items(), key=lambda kv: kv[1])
-    fig, ax = plt.subplots(figsize=(8.5, max(4.6, 0.21 * len(itens))))
+    fig, ax = plt.subplots(figsize=(8.5, 4.6))
     barras = ax.barh([k for k, _ in itens], [v for _, v in itens], color="#55A868")
     for barra, (_, v) in zip(barras, itens):
         ax.text(v + 0.05, barra.get_y() + barra.get_height() / 2, str(v), va="center", fontsize=9)
@@ -106,10 +105,6 @@ def fig_erros() -> Path:
     with settings.errors_csv_path.open(encoding="utf-8", newline="") as f:
         linhas = [l for l in csv.DictReader(f) if l["origem"] == "ranking"]
     linhas.sort(key=lambda l: float(l["observacao"].split("=")[-1]))
-    if not linhas:  # sem erros de ranking não há nada a desenhar
-        return FIGURAS / "fig_erros_ranking.png"
-    # Com 240 perguntas a lista completa não cabe: mostram-se os erros do motor usado na aplicação.
-    linhas = [l for l in linhas if l["modo"] == "hybrid"] or linhas[:20]
     etiquetas = [f"{l['id']} · {l['modo'].upper()}" for l in linhas]
     vals = [float(l["observacao"].split("=")[-1]) for l in linhas]
     fig, ax = plt.subplots(figsize=(8.5, 4.6))
@@ -118,7 +113,7 @@ def fig_erros() -> Path:
         ax.text(v + 0.015, barra.get_y() + barra.get_height() / 2, f"{v:.2f}", va="center", fontsize=9)
     ax.set_xlim(0, 1.05)
     ax.set_xlabel("Reciprocal Rank (RR) — 1,0 = documento certo em 1.º")
-    ax.set_title("Casos de erro de ranking (motor híbrido)")
+    ax.set_title("Casos de erro de ranking")
     ax.axvline(1.0, color="#C44E52", linestyle="--")
     ax.grid(axis="x", alpha=0.3)
     fig.tight_layout()
@@ -159,6 +154,7 @@ blockquote { border-left: 4px solid #2e75b6; background: #eef4fb; margin: 8px 0;
 .toc { background: #f7f9fc; border: 1px solid #d6e0ea; padding: 10px 16px; margin: 8px 0 16px; page-break-after: always; }
 .toc ul { list-style: none; margin-left: 4px; }
 .toc li { margin: 2px 0; }
+.preencher { background: #fff3b0; border: 1px solid #e0b800; padding: 6px 10px; margin: 8px 0; font-weight: bold; }
 """
 
 
@@ -177,9 +173,9 @@ def gerar_html(md_path: Path, saida: Path) -> None:
       <h1>{titulo}</h1>
       <div class="sub">Linha C — Assistente com RAG · PT-PT · SNS 24 / DGS / INEM / Infarmed</div>
       <div class="meta"><strong>Grupo 02</strong><br>Djalo Sadjo · João Francisco · Bemvindo Elias<br>
-      CTeSP em Inteligência Artificial · ISLA Santarém<br>2 de dezembro de 2026</div>
+      CTeSP em Inteligência Artificial · ISLA Santarém<br>18 de dezembro de 2026</div>
       <div style="margin-top:34px;padding:7px 14px;border:1px solid #2e75b6;display:inline-block;color:#1f4e79;font-size:10pt;">
-      Versão para revisão — entrega até 18/12/2026</div>
+      Entrega final — 18/12/2026</div>
     </div>"""
     html = f"""<!DOCTYPE html><html lang="pt-PT"><head><meta charset="utf-8"><title>{titulo}</title>
 <style>{CSS}</style></head><body>{capa}{html_corpo}</body></html>"""
