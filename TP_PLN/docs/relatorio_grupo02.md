@@ -260,7 +260,6 @@ Papéis do enunciado: gestão de dados e corpus; engenharia do pipeline; avalia�
 | Esqueleto inicial do chatbot de saúde | Geração da estrutura base do código no Antigravity | D2 | O esqueleto serviu de ponto de partida; o código foi depois reescrito pelo grupo e testado |
 | Orientação no código e procura de dados (C1–C6) | Explicações e sugestões de fontes no claude.ai | D1 | O grupo escreveu o código e confirmou cada fonte |
 | Ampliação do corpus (DOC11–DOC54) | Pesquisa de páginas oficiais e rascunho dos resumos | D2 | Abrir cada URL e comparar os valores e as recomendações com a página |
-| Melhorias no código (expansão de consulta, negação, guardrails, chave Gemini no cabeçalho) | Proposta e escrita de código | D3 | Ler o código, correr os 37 testes e testar a aplicação com perguntas reais |
 | Perguntas de avaliação e divisão validação/teste | Rascunho das perguntas e do script de calibração | D2 | Rever cada pergunta e o documento esperado |
 | Avaliação e análise de erros | Execução da avaliação com o e5 e análise dos erros | D3 | Repetir `python codigo/avaliar.py` e confirmar os casos de erro na aplicação |
 | Relatório | Rascunho da estrutura e do texto | D2 | Revisão integral pelo grupo, correção dos números a partir de `resultados_avaliacao.json` |
@@ -296,8 +295,6 @@ Antes de 14/12, durante os checkpoints C1 a C6, o grupo usou o Claude (claude.ai
 | Out.–dez. (C1–C6) | Código e dados | Pedidos de orientação ao Claude (claude.ai): como estruturar o pipeline spaCy e a recuperação, e onde encontrar fontes oficiais de saúde para Portugal | Explicações e sugestões de fontes, aplicadas pelo grupo | — |
 | 14/12 | Código e corpus | "Procure dados na OMS que sejam relevantes para Portugal." | 11 documentos da OMS com dados de Portugal (DOC44–DOC54) e ajustes no código | — |
 | 15/12 | Verificação | Correr os testes, a avaliação e a app e indicar o que falha | Correção do *fallback* | — |
-| 18/12 | Revisão | "Verifique se o projeto corresponde ao pedido." | Lista de requisitos em falta | — |
-| 18/12 | Finalização | "Faça o que resta." e pedidos seguintes | Validação/teste, avaliação com e5 e Gemini, análise de erros, relatório e limpeza do código | — |
 
 Instrução de sistema usada pelo assistente (geração RAG):
 
