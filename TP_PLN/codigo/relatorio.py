@@ -172,8 +172,11 @@ def gerar_html(md_path: Path, saida: Path) -> None:
       <div style="letter-spacing:2px;color:#2e75b6;text-transform:uppercase;font-size:10pt;">Projeto Prático de PLN · 2026/2027</div>
       <h1>{titulo}</h1>
       <div class="sub">Linha C — Assistente com RAG · PT-PT · SNS 24 / DGS / INEM / Infarmed</div>
-      <div class="meta"><strong>Grupo 02</strong><br>Djalo Sadjo · João Francisco · Benvindo Elias<br>
-      CTeSP em Inteligência Artificial · ISLA Santarém<br>18 de dezembro de 2026</div>
+      <div class="meta"><strong>Unidade curricular:</strong> Processamento de Linguagem Natural (PLN)<br>
+      <strong>Curso:</strong> CTeSP em Inteligência Artificial · 2.º ano / 1.º semestre<br>
+      <strong>Docente:</strong> Pedro Nuno Alexandre Sobreiro<br><br>
+      <strong>Grupo 02</strong><br>Djalo Sadjo · João Francisco · Benvindo Elias<br><br>
+      ISLA Santarém · 18 de dezembro de 2026</div>
       <div style="margin-top:34px;padding:7px 14px;border:1px solid #2e75b6;display:inline-block;color:#1f4e79;font-size:10pt;">
       Entrega final — 18/12/2026</div>
     </div>"""
